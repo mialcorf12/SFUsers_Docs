@@ -1,0 +1,52 @@
+schema: spec-driven
+
+# Project: sfusers_docs
+# Initialized: 2026-06-02
+
+context: |
+  Project: Documentation for Salesforce user creation process
+  Stack: Markdown / documentation (no code framework)
+  Org: Enterprise Edition — admin-only execution
+  Architecture: Pure docs project; no test runner, no CI, no linter
+  Conventions: No prior documentation exists — greenfield
+
+testing:
+  strict_tdd: false
+  reason: No test runner detected. Pure documentation project.
+  runner: null
+  test_command: ""
+  build_command: ""
+  coverage_threshold: 0
+  layers:
+    unit: false
+    integration: false
+    e2e: false
+  quality:
+    linter: false
+    type_checker: false
+    formatter: false
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Document target audience and admin prerequisites
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+    - Reference Salesforce object/field names explicitly
+  design:
+    - Include sequence or flow diagrams for multi-step processes
+    - Document architecture decisions with rationale
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    - Follow existing documentation patterns when established
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: ""
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

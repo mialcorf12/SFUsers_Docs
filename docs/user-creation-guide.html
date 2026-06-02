@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce User Creation Guide | uLab Systems</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="guide-styles.css">
+</head>
+<body>
+    <div class="ulab-layout">
+        <!-- Sidebar Menu -->
+        <aside class="ulab-sidebar">
+            <div class="sidebar-header">
+                <img src="icon.png" alt="uLab Systems Logo" class="sidebar-logo">
+                Contents
+            </div>
+            <nav id="toc-menu"></nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="content-body">
+<h1>Salesforce User Creation Guide</h1>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-overview">Overview</a></li>
+<li><a href="#2-quick-start-checklist-pre-creation">Quick-Start Checklist (Pre-Creation)</a></li>
+<li><a href="#3-user-record-fields-reference">User Record Fields Reference</a><ul>
+<li><a href="#31-left-column--identity--org-fields">3.1 Left Column — Identity &amp; Org Fields</a></li>
+<li><a href="#32-right-column--system--feature-flags">3.2 Right Column — System &amp; Feature Flags</a></li>
+</ul>
+</li>
+<li><a href="#4-profile--permission-model">Profile &amp; Permission Model</a><ul>
+<li><a href="#41-profile-selection-rules">4.1 Profile Selection Rules</a></li>
+<li><a href="#42-profile--permission-set-mapping">4.2 Profile → Permission Set Mapping</a></li>
+<li><a href="#43-uassistant-conditional-rule">4.3 uAssistant Conditional Rule</a></li>
+</ul>
+</li>
+<li><a href="#5-role-hierarchy">Role Hierarchy</a></li>
+<li><a href="#6-sso--authentication-okta">SSO &amp; Authentication (OKTA)</a></li>
+<li><a href="#7-post-creation-checklist">Post-Creation Checklist</a></li>
+<li><a href="#8-governance--traceability">Governance &amp; Traceability</a></li>
+<li><a href="#9-troubleshooting">Troubleshooting</a></li>
+</ol>
+<hr>
+<h2>1. Overview</h2>
+<p><strong>Target audience</strong>: Salesforce Administrators with the <strong>Manage Users</strong> permission in a Salesforce Enterprise Edition org.</p>
+<p><strong>Org context</strong>: uLab Systems Salesforce Enterprise Edition — OKTA SSO as the sole authentication provider. 427 total users, 128 active (33%) as of the last analysis.</p>
+<p><strong>Scope — what this guide covers</strong>:</p>
+<ul>
+<li>Creating new active users under the <code>@ulabsystems.com</code> domain.</li>
+</ul>
+<p><strong>Scope — what this guide does NOT cover</strong>:</p>
+<ul>
+<li><code>@angelaligner.com</code> users — these belong to the Angela Aligner sub-org and operate under a separate domain convention. Do not apply the <code>@ulabsystems.com</code> username format to them.</li>
+<li>User deactivation or modification of existing users.</li>
+<li>The User Approval Workflow (tracked separately).</li>
+</ul>
+<p><strong>Prerequisites</strong> — before starting any user creation:</p>
+<ul>
+<li>You hold the <strong>Manage Users</strong> permission in Salesforce.</li>
+<li>You have <strong>OKTA Admin access</strong> to look up or verify Federation IDs.</li>
+<li>A <strong>Jira ticket or equivalent request</strong> is in hand and traceable to the creation action.</li>
+</ul>
+<hr>
+<h2>2. Quick-Start Checklist (Pre-Creation)</h2>
+<p>Complete every item before opening the New User form in Salesforce.</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>License available</strong> — the required User License type (e.g., Salesforce, Salesforce Platform) has an available seat in the org.</li>
+<li><input disabled="" type="checkbox"> <strong>Profile identified</strong> — the correct profile is selected following the least-privilege principle (see Section 4.1). The System Administrator profile requires explicit written approval.</li>
+<li><input disabled="" type="checkbox"> <strong>Role hierarchy slot confirmed</strong> — the user&#39;s role in the org chart is mapped to an existing Salesforce Role that accurately reflects their organizational position.</li>
+<li><input disabled="" type="checkbox"> <strong>OKTA account ready</strong> — the user&#39;s OKTA account exists and you have their exact Federation ID (typically their corporate email address).</li>
+<li><input disabled="" type="checkbox"> <strong>Manager confirmed in Salesforce</strong> — the user&#39;s direct manager has an active Salesforce user record that can be referenced in the Manager field.</li>
+<li><input disabled="" type="checkbox"> <strong>Identity fields confirmed with requester</strong> — Department, Division, Title, and full legal name are confirmed with the requesting manager or HR.</li>
+</ul>
+<hr>
+<h2>3. User Record Fields Reference</h2>
+<h3>3.1 Left Column — Identity &amp; Org Fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Format / Default</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First Name</td>
+<td>MUST</td>
+<td>Text — legal first name</td>
+<td><code>Paulette</code></td>
+</tr>
+<tr>
+<td>Last Name</td>
+<td>MUST</td>
+<td>Text — legal last name</td>
+<td><code>Tumbaco</code></td>
+</tr>
+<tr>
+<td>Alias</td>
+<td>MUST</td>
+<td>First letter of first name + full last name, max 8 chars, unique across org</td>
+<td><code>ptumb</code></td>
+</tr>
+<tr>
+<td>Email</td>
+<td>MUST</td>
+<td>Corporate email address</td>
+<td><code>paulette.tumbaco@ulabsystems.com</code></td>
+</tr>
+<tr>
+<td>Username</td>
+<td>MUST</td>
+<td><code>firstname.lastname@ulabsystems.com</code> — <strong>no exceptions within the ulabsystems.com domain</strong></td>
+<td><code>paulette.tumbaco@ulabsystems.com</code></td>
+</tr>
+<tr>
+<td>Nickname</td>
+<td>SHOULD</td>
+<td>Defaults to alias — update if preferred name differs</td>
+<td><code>ptumb</code></td>
+</tr>
+<tr>
+<td>Title</td>
+<td>SHOULD</td>
+<td>Job title as confirmed with requester</td>
+<td><code>uAssist Technician</code></td>
+</tr>
+<tr>
+<td>Company</td>
+<td>MUST</td>
+<td>Always <strong>uLab Systems</strong> — do not vary this value</td>
+<td><code>uLab Systems</code></td>
+</tr>
+<tr>
+<td>Department</td>
+<td>MUST</td>
+<td>Business unit (confirm with requester)</td>
+<td><code>Manufacturing</code></td>
+</tr>
+<tr>
+<td>Division</td>
+<td>MUST</td>
+<td>Division within the org (confirm with requester)</td>
+<td><code>Operations</code></td>
+</tr>
+<tr>
+<td>Address</td>
+<td>Optional</td>
+<td>Street, City, State, Zip, Country per user location</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Time Zone</td>
+<td>MUST</td>
+<td>Default: <strong>(GMT-05:00) Ecuador Time (America/Guayaquil)</strong> — adjust for users in a different region</td>
+<td><code>(GMT-05:00) Ecuador Time (America/Guayaquil)</code></td>
+</tr>
+<tr>
+<td>Locale</td>
+<td>MUST</td>
+<td><code>English (United States)</code></td>
+<td><code>English (United States)</code></td>
+</tr>
+<tr>
+<td>Language</td>
+<td>MUST</td>
+<td><code>English</code></td>
+<td><code>English</code></td>
+</tr>
+<tr>
+<td>Email Encoding</td>
+<td>MUST</td>
+<td><code>UTF-8</code> — matches user&#39;s locale; do not change unless explicitly required</td>
+<td><code>UTF-8</code></td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>MUST</td>
+<td><code>USD - U.S. Dollar</code></td>
+<td><code>USD - U.S. Dollar</code></td>
+</tr>
+<tr>
+<td>Delegated Approver</td>
+<td>Optional</td>
+<td>Another user who can approve requests on behalf of this user</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>MUST</td>
+<td>The user&#39;s direct manager — must be an active Salesforce user</td>
+<td><code>Elsie Tafur</code></td>
+</tr>
+<tr>
+<td>Receive Approval Request Emails</td>
+<td>Optional</td>
+<td>Default: <code>Only if I am an approver</code></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>⚠️ Angela Aligner Exception</strong>: Users with <code>@angelaligner.com</code> usernames are part of a separate sub-org. Do NOT apply the <code>firstname.lastname@ulabsystems.com</code> username convention to them. This guide does not cover Angela Aligner users.</p>
+</blockquote>
+<h3>3.2 Right Column — System &amp; Feature Flags</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Default</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Role</td>
+<td>MUST</td>
+<td>—</td>
+<td>Assign before saving. Must reflect the user&#39;s organizational position. See Section 5.</td>
+</tr>
+<tr>
+<td>User License</td>
+<td>MUST</td>
+<td>—</td>
+<td>Match the license to the user&#39;s profile and function (e.g., Salesforce, Salesforce Platform).</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>MUST</td>
+<td>—</td>
+<td>Select using least-privilege principle. See Section 4.1.</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>MUST</td>
+<td>✅ Checked</td>
+<td>Always check on creation. A new user must be active.</td>
+</tr>
+<tr>
+<td>Marketing User</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>Enable only for users who create or manage marketing campaigns.</td>
+</tr>
+<tr>
+<td>Offline User</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>Enable only if the user requires Salesforce Offline access.</td>
+</tr>
+<tr>
+<td>Sales Anywhere User</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>Enable only if licensed and required by the user&#39;s role.</td>
+</tr>
+<tr>
+<td>Flow User</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>Enable only if the user needs to run or trigger Flows directly.</td>
+</tr>
+<tr>
+<td>Service Cloud User</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>Enable only for users who require Service Cloud access.</td>
+</tr>
+<tr>
+<td>Mobile Push Registrations</td>
+<td>Read-only</td>
+<td>—</td>
+<td>Populated automatically by the mobile app. Do not set manually.</td>
+</tr>
+<tr>
+<td>Accessibility Mode</td>
+<td>Optional</td>
+<td>☐ Unchecked</td>
+<td>Enable on user request for screen-reader compatibility.</td>
+</tr>
+<tr>
+<td>Debug Mode</td>
+<td>Optional</td>
+<td>☐ Unchecked</td>
+<td>For developer debugging only. Leave unchecked for all standard users.</td>
+</tr>
+<tr>
+<td>High-Contrast Palette on Charts</td>
+<td>Optional</td>
+<td>☐ Unchecked</td>
+<td>Enable on user request for visual accessibility.</td>
+</tr>
+<tr>
+<td>Load Lightning Pages While Scrolling</td>
+<td>Optional</td>
+<td>✅ Checked</td>
+<td>Check by default for all new users — improves page load performance.</td>
+</tr>
+<tr>
+<td>Allow Forecasting</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>Enable only for users assigned a forecasting role.</td>
+</tr>
+<tr>
+<td>Checkout Enabled</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>Enable only if the user needs Commerce access.</td>
+</tr>
+<tr>
+<td>No MRU Updates</td>
+<td>Optional</td>
+<td>☐ Unchecked</td>
+<td>Enable only for integration or service users that should not pollute MRU lists.</td>
+</tr>
+<tr>
+<td>uAssistant *</td>
+<td>Conditional</td>
+<td>☐ Unchecked</td>
+<td>See Section 4.3 for the assignment rule.</td>
+</tr>
+</tbody></table>
+<p><em>* uAssistant field is the <code>uAssistant__c</code> custom field on the User object.</em></p>
+<hr>
+<h2>4. Profile &amp; Permission Model</h2>
+<h3>4.1 Profile Selection Rules</h3>
+<p>Profiles define the baseline permissions for a user. Follow these rules when selecting a profile:</p>
+<ul>
+<li><strong>MUST</strong> apply the <strong>least-privilege principle</strong> — select the profile that grants only the permissions the user&#39;s job function requires.</li>
+<li><strong>MUST NOT</strong> assign the <strong>System Administrator</strong> profile without <strong>explicit written approval</strong> from a senior administrator or manager on record.</li>
+<li><strong>MUST NOT</strong> clone the <strong>System Administrator</strong> profile to create a new profile.</li>
+<li>Reference the six documented standard profiles (see Section 4.2) and match the user&#39;s team and function to the closest-fitting profile.</li>
+<li>If no standard profile fits, escalate to a senior admin before creating or modifying profiles.</li>
+</ul>
+<h3>4.2 Profile → Permission Set Mapping</h3>
+<p>After creating the user record, assign all default Permission Sets listed below for the user&#39;s profile. The <strong>Profile-linked PS</strong> is the auto-generated companion Permission Set that Salesforce creates for each profile — it appears as a profile-ID-prefixed entry in the user&#39;s Permission Set list and is assigned automatically.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th align="center">Active Users</th>
+<th>Default Permission Sets</th>
+<th>Permission Set Groups</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>uLab uAssist Team</code></td>
+<td align="center">25</td>
+<td>Profile-linked PS, <code>Dot_Basic_Permission</code>, <code>Dot_Compliance_Light</code>, <code>uAssistant_Assignment</code>, <code>Encrypted_Field_Access</code>, <code>Chat_Functionality_Access</code></td>
+<td><code>PSG for Profile uLab uAssist Team</code></td>
+</tr>
+<tr>
+<td><code>uLab Sales Manager</code></td>
+<td align="center">13</td>
+<td>Profile-linked PS, <code>DocuSign_User</code>, <code>Pardot</code>, <code>Update_Agreement_Fields</code>, <code>View_Marketing_Rewards_Associations</code>, <code>SFMaps</code>, <code>Patient_Name_Mask</code>, <code>Read_access_on_New_Feature_Associations</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>MFG DC Basic Profile</code></td>
+<td align="center">13</td>
+<td>Profile-linked PS, <code>SFMapsPlatformIntegrationUser</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>MFG CRB Profile</code></td>
+<td align="center">11</td>
+<td>Profile-linked PS, <code>Dot_Basic_Permission</code>, <code>Dot_Compliance_Light</code>, <code>CRB_Permission</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>System Administrator</code> / <code>uLab SysAdmin</code></td>
+<td align="center">11 / 6</td>
+<td>Profile-linked PS only — all additional Permission Sets are per-user and require <strong>explicit approval</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Dot Compliance Basic Profile</code></td>
+<td align="center">28</td>
+<td>Profile-linked PS, <code>Dot_Basic_Permission</code>, <code>Dot_Compliance_Light</code></td>
+<td><code>Dot C Basic-Light</code> (subset of users — confirm with senior admin)</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Note</strong>: &quot;Profile-linked PS&quot; is automatically assigned by Salesforce when you assign the profile. You do not assign it manually. All other Permission Sets in the table MUST be assigned manually in the post-creation step.</p>
+</blockquote>
+<p><em>Source of truth: <code>docs/sf-users-analysis.md</code></em></p>
+<h3>4.3 uAssistant Conditional Rule</h3>
+<blockquote>
+<p><strong>⚠️ Conditional Field — uAssistant</strong>: Check the <code>uAssistant__c</code> field ONLY when the user&#39;s assigned Role starts with <strong>&quot;uAssist&quot;</strong> (e.g., uAssist Technician, uAssist Treatment Planner, uAssist Team Lead, uAssist Manager).</p>
+<p>This rule applies <strong>across multiple profiles</strong> — it is not limited to the <code>uLab uAssist Team</code> profile. Confirmed profiles where this rule applies include <code>uLab uAssist Team</code>, <code>uLab uAssist Lead &amp; Sr. Trainer</code>, <code>MFG CRB Profile</code>, and <code>uAssist CRB Team</code>.</p>
+<p><strong>MUST NOT</strong> check <code>uAssistant__c</code> for any role that does not start with &quot;uAssist&quot;, except as explicitly approved by a system administrator.</p>
+</blockquote>
+<hr>
+<h2>5. Role Hierarchy</h2>
+<h3>5.1 Assignment Rules</h3>
+<ul>
+<li><strong>MUST</strong> assign a Role before saving the user record. A user without a role will only see records they own.</li>
+<li>The Role <strong>MUST</strong> accurately reflect the user&#39;s position in the organizational hierarchy — verify against the org chart or the creation request.</li>
+<li><strong>MUST NOT</strong> assign a role that is higher in the hierarchy than the user&#39;s actual position.</li>
+</ul>
+<h3>5.2 OWD Interaction Warning</h3>
+<blockquote>
+<p><strong>⚠️ Role Hierarchy and Record Visibility</strong>: Salesforce Role Hierarchy interacts directly with Org-Wide Defaults (OWD). A user assigned to a role that is higher in the hierarchy than their actual position will inherit read (and potentially write) access to records owned by all users below them. This can expose sensitive customer, order, or clinical data to users who should not see it.</p>
+<ul>
+<li>Role too high → user sees <strong>too many records</strong> (data exposure risk)</li>
+<li>Role not assigned or too low → user sees <strong>too few records</strong> (access gap)</li>
+</ul>
+<p>When in doubt, confirm the correct role with the requesting manager before saving.</p>
+</blockquote>
+<hr>
+<h2>6. SSO &amp; Authentication (OKTA)</h2>
+<p>uLab Systems uses <strong>OKTA as the sole authentication provider</strong> for all Salesforce users. Do not configure native Salesforce password-based authentication for any new user.</p>
+<h3>6.1 Federation ID Setup</h3>
+<ol>
+<li>On the user record, locate the <strong>Single Sign-On</strong> section.</li>
+<li>Check the <strong>Single Sign-On</strong> checkbox to enable SSO for the user.</li>
+<li>Enter the <strong>Federation ID</strong> — this value <strong>MUST exactly match</strong> the user&#39;s OKTA identifier. In most cases, this is the user&#39;s corporate email address (e.g., <code>paulette.tumbaco@ulabsystems.com</code>). Confirm the exact value in the OKTA admin console if unsure.</li>
+<li>A mismatch between the Federation ID in Salesforce and the OKTA identifier will prevent the user from logging in.</li>
+</ol>
+<h3>6.2 No-Password Mandate</h3>
+<blockquote>
+<p><strong>⚠️ No Password</strong>: <strong>MUST NOT</strong> set a Salesforce password for any new user. Authentication is managed exclusively by OKTA. Do <strong>not</strong> send the &quot;Welcome Email&quot; option that includes a Salesforce password reset link — this creates confusion and does not work with SSO-only orgs.</p>
+</blockquote>
+<hr>
+<h2>7. Post-Creation Checklist</h2>
+<p>Complete every item after saving the user record.</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Permission Sets assigned</strong> — all default Permission Sets for the user&#39;s profile are assigned per the Section 4.2 mapping table. For <code>uLab uAssist Team</code>: assign all 6 Permission Sets plus the <code>PSG for Profile uLab uAssist Team</code> Permission Set Group.</li>
+<li><input disabled="" type="checkbox"> <strong>OKTA login verified</strong> — the user has successfully authenticated via OKTA SSO (not a Salesforce password reset).</li>
+<li><input disabled="" type="checkbox"> <strong>Email delivery confirmed</strong> — the user has received the expected notification email; verify the Email field is correct if delivery fails.</li>
+<li><input disabled="" type="checkbox"> <strong>Record visibility validated</strong> — confirm with the user&#39;s manager that the user sees the expected records and does not have unintended access to records outside their scope.</li>
+<li><input disabled="" type="checkbox"> <strong>uAssistant confirmed</strong> — if the user&#39;s Role starts with &quot;uAssist&quot;, verify the <code>uAssistant__c</code> checkbox is checked (see Section 4.3). For all other roles, verify it is unchecked.</li>
+<li><input disabled="" type="checkbox"> <strong>Permission Set Group assigned if applicable</strong> — assign the PSG listed in Section 4.2 for the user&#39;s profile (e.g., <code>PSG for Profile uLab uAssist Team</code> for uAssist Team users, <code>Dot C Basic-Light</code> for qualifying Dot Compliance users).</li>
+<li><input disabled="" type="checkbox"> <strong>Jira ticket documented</strong> — the creation request reference (Jira ticket number or equivalent) is recorded for traceability (see Section 8.1).</li>
+</ul>
+<hr>
+<h2>8. Governance &amp; Traceability</h2>
+<h3>8.1 Request Documentation</h3>
+<ul>
+<li>The admin <strong>MUST</strong> record the <strong>Jira ticket number</strong> (or equivalent change request reference) when creating a user. This reference ties the user account to an approved, auditable business request.</li>
+<li>Document the reference in the associated case, a custom field, or the internal notes system used by your team.</li>
+</ul>
+<h3>8.2 Username Change Management</h3>
+<ul>
+<li>Username changes after creation <strong>MUST</strong> go through <strong>formal change management</strong> — this is not a self-service action for the admin or the end user.</li>
+<li>Username changes can affect SSO configuration, Federation ID alignment, and downstream integrations. Route all such requests through the standard change request process.</li>
+</ul>
+<h3>8.3 Test and Placeholder Name Guard</h3>
+<blockquote>
+<p><strong>⚠️ MUST NOT create users with placeholder or test names</strong>: Before saving any user record, verify that <strong>First Name</strong>, <strong>Last Name</strong>, and <strong>Username</strong> do not contain any of the following patterns: <code>Test</code>, <code>TBD</code>, <code>Do Not</code>, <code>Temp</code>, <code>Placeholder</code>, or similar non-identifying strings.</p>
+<ul>
+<li><strong>MUST NOT</strong> activate a user with a placeholder username pattern.</li>
+<li>If a test account is created for setup or integration testing purposes, it <strong>MUST</strong> be deactivated immediately after use and flagged for review by a senior admin.</li>
+</ul>
+</blockquote>
+<hr>
+<h2>9. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Error / Symptom</th>
+<th>Likely Cause</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>User cannot log in after creation</td>
+<td>SSO not enabled on user record, or Federation ID does not match the user&#39;s OKTA identifier</td>
+<td>Verify the <strong>Single Sign-On</strong> checkbox is checked; verify the <strong>Federation ID</strong> in Salesforce exactly matches the identifier in OKTA admin console</td>
+</tr>
+<tr>
+<td>Duplicate username error on save</td>
+<td>The <code>firstname.lastname@ulabsystems.com</code> username is already taken by an active or inactive user</td>
+<td>Search all users (including inactive) for the username; coordinate with a senior admin to resolve the conflict before proceeding</td>
+</tr>
+<tr>
+<td>Duplicate alias error on save</td>
+<td>The generated alias (first letter + last name, max 8 chars) is already in use</td>
+<td>Add a number suffix or use an alternate abbreviation — ensure the alias remains unique</td>
+</tr>
+<tr>
+<td>User sees too many records after creation</td>
+<td>Role assigned is too high in the hierarchy, granting unintended OWD-based visibility</td>
+<td>Review the role assignment against the org chart; reassign to the correct role that matches the user&#39;s actual position</td>
+</tr>
+<tr>
+<td>User sees too few records after creation</td>
+<td>Role was not assigned, or the assigned role is too low</td>
+<td>Assign the correct role; also check OWD settings for the affected objects with a senior admin</td>
+</tr>
+<tr>
+<td>Permission Set not appearing or assignment fails</td>
+<td>The user&#39;s License type does not support the Permission Set being assigned</td>
+<td>Verify the User License assigned to the user supports the Permission Set; some PS require a full Salesforce license</td>
+</tr>
+<tr>
+<td>uAssistant feature not visible to the user</td>
+<td><code>uAssistant__c</code> field not checked, or required Permission Set (<code>uAssistant_Assignment</code>) not assigned</td>
+<td>Check the <code>uAssistant__c</code> field on the user record (if Role starts with &quot;uAssist&quot;) and confirm <code>uAssistant_Assignment</code> Permission Set is assigned</td>
+</tr>
+<tr>
+<td>Email delivery not working after creation</td>
+<td>Incorrect email address entered in the Email field</td>
+<td>Verify the Email field against HR records or the original creation request; correct the address and re-test</td>
+</tr>
+</tbody></table>
+
+        </main>
+    </div>
+
+    <!-- TOC Generator Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const toc = document.getElementById("toc-menu");
+            const headers = document.querySelectorAll(".content-body h2, .content-body h3");
+            const ul = document.createElement("ul");
+            
+            headers.forEach(header => {
+                // Ensure header has an ID
+                if (!header.id) {
+                    header.id = header.innerText.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+                }
+                
+                const li = document.createElement("li");
+                const a = document.createElement("a");
+                a.href = "#" + header.id;
+                a.textContent = header.innerText;
+                
+                // Indent H3s
+                if (header.tagName.toLowerCase() === "h3") {
+                    a.classList.add("toc-h3");
+                }
+                
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            
+            toc.appendChild(ul);
+        });
+    </script>
+</body>
+</html>

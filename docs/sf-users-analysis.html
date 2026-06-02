@@ -1,0 +1,4360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce Users Analysis | uLab Systems</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="guide-styles.css">
+</head>
+<body>
+    <div class="ulab-layout">
+        <!-- Sidebar Menu -->
+        <aside class="ulab-sidebar">
+            <div class="sidebar-header">
+                <img src="icon.png" alt="uLab Systems Logo" class="sidebar-logo">
+                Contents
+            </div>
+            <nav id="toc-menu"></nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="content-body">
+<h1>Salesforce Users — Data Analysis Report</h1>
+<p><strong>Generated:</strong> 2026-06-02 | <strong>Scope:</strong> Active Users Only (IsActive = true)</p>
+<hr>
+<h2>File Inventory</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Total Rows (excl. header)</th>
+<th>Key Columns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Users.csv</code></td>
+<td>427</td>
+<td>Id, Name, IsActive, ProfileId, UserRoleId, Email, Alias, Title, CompanyName, Department, Division, ManagerId, uAssistant__c</td>
+</tr>
+<tr>
+<td><code>Profile.csv</code></td>
+<td>71</td>
+<td>Id, Name</td>
+</tr>
+<tr>
+<td><code>UserRole.csv</code></td>
+<td>107</td>
+<td>Id, Name, ParentRoleId, CaseAccessForAccountOwner, ContactAccessForAccountOwner, OpportunityAccessForAccountOwner</td>
+</tr>
+<tr>
+<td><code>PermissionSetAssignment.csv</code></td>
+<td>2006</td>
+<td>Id, IsActive, PermissionSetId, PermissionSetGroupId, AssigneeId</td>
+</tr>
+<tr>
+<td><code>PermissionSet.csv</code></td>
+<td>311</td>
+<td>Id, Name, NamespacePrefix</td>
+</tr>
+<tr>
+<td><code>PermissionSetGroup.csv</code></td>
+<td>10</td>
+<td>Id, MasterLabel, NamespacePrefix</td>
+</tr>
+</tbody></table>
+<p><strong>Active users identified:</strong> 128</p>
+<hr>
+<h2>Reference Lookups</h2>
+<h3>Profile ID → Name (relevant to active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Profile ID</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00e6g000001v7pUAAQ</td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>00e6g000001v7pWAAQ</td>
+<td>Automated Process</td>
+</tr>
+<tr>
+<td>00e6g000000SX2AAAW</td>
+<td>uLab SysAdmin</td>
+</tr>
+<tr>
+<td>00e6g000000ZdQDAA0</td>
+<td>uLab Sales Manager</td>
+</tr>
+<tr>
+<td>00e6g000000ZgOzAAK</td>
+<td>uLab Client Services</td>
+</tr>
+<tr>
+<td>00e6g000000ZgPEAA0</td>
+<td>uLab Clinical Training &amp; Development</td>
+</tr>
+<tr>
+<td>00e6g000000ZmnDAAS</td>
+<td>uLab Finance &amp; HR</td>
+</tr>
+<tr>
+<td>00e6g000000ytTvAAI</td>
+<td>Dot Compliance Basic Profile</td>
+</tr>
+<tr>
+<td>00e6g000000efgEAAQ</td>
+<td>MFG DC Basic Profile</td>
+</tr>
+<tr>
+<td>00e6g000000ypWQAAY</td>
+<td>uLab Marketing</td>
+</tr>
+<tr>
+<td>00e6g000000vWjqAAE</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+</tr>
+<tr>
+<td>00e6g000000vW1zAAE</td>
+<td>uLab uAssist Team</td>
+</tr>
+<tr>
+<td>00e6g000000vWBQAA2</td>
+<td>uLab IT</td>
+</tr>
+<tr>
+<td>00e6g000000vWCOAA2</td>
+<td>IdeasTeam</td>
+</tr>
+<tr>
+<td>00e6g000000vWfOAAU</td>
+<td>uLab ANZ Finance &amp; HR</td>
+</tr>
+<tr>
+<td>00e6g000000vWfYAAU</td>
+<td>uLab ANZ Clinical Training &amp; Development</td>
+</tr>
+<tr>
+<td>00e6g000000aHxOAAU</td>
+<td>uLab Quality &amp; Regulatory</td>
+</tr>
+<tr>
+<td>00e6g000002brWXAAY</td>
+<td>uLab DC SW Engineering</td>
+</tr>
+<tr>
+<td>00e6g000002brWcAAI</td>
+<td>MFG CRB Profile</td>
+</tr>
+<tr>
+<td>00e6g000002brEDAAY</td>
+<td>uLab Area Sales Directors</td>
+</tr>
+<tr>
+<td>00e6g000002brHvAAI</td>
+<td>uLab Software Engineering</td>
+</tr>
+<tr>
+<td>00e6g000002br4vAAA</td>
+<td>uLab Chief Financial officer</td>
+</tr>
+<tr>
+<td>00e6g000002brVKAAY</td>
+<td>uAssist CRB Team</td>
+</tr>
+<tr>
+<td>00eRh000004UnAjIAK</td>
+<td>uLab Finance Analytics East</td>
+</tr>
+<tr>
+<td>00eRh000005Ksz3IAC</td>
+<td>AA Client Services</td>
+</tr>
+<tr>
+<td>00e6g000000nGwQAAU</td>
+<td>uLab uAssist Team/Clinical Review</td>
+</tr>
+<tr>
+<td>00e6g000000vWfTAAU</td>
+<td>uLab Sales Manager, ANZ</td>
+</tr>
+<tr>
+<td>00e6g000000eg5CAAQ</td>
+<td>MFG DC MGR Profile</td>
+</tr>
+<tr>
+<td>00e6g000000vXErAAM</td>
+<td>uLab Finance Analytics</td>
+</tr>
+<tr>
+<td>00eRh000004VS2XIAW</td>
+<td>Sales Insights Integration User</td>
+</tr>
+<tr>
+<td>00e6g000000h561AAA</td>
+<td>Analytics Cloud Security User</td>
+</tr>
+<tr>
+<td>00e6g000000h562AAA</td>
+<td>Analytics Cloud Integration User</td>
+</tr>
+<tr>
+<td>00e6g000000nHJIAA2</td>
+<td>SmileDesignUniversity Profile</td>
+</tr>
+</tbody></table>
+<h3>PermissionSet ID → Name (key mappings for active users)</h3>
+<table>
+<thead>
+<tr>
+<th>PS ID</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0PS6g0000044oYJGAY</td>
+<td>X00e6g000000ytTvAAI <em>(profile-linked PS for Dot Compliance Basic Profile)</em></td>
+</tr>
+<tr>
+<td>0PS6g00000498ORGAY</td>
+<td>Dot_Basic_Permission</td>
+</tr>
+<tr>
+<td>0PS6g00000498OaGAI</td>
+<td>Dot_Compliance_Light</td>
+</tr>
+<tr>
+<td>0PS6g00000496laGAA</td>
+<td>Edit_Reports_Dashboards</td>
+</tr>
+<tr>
+<td>0PS6g00000496lbGAA</td>
+<td>Edit_Reports_Dashboards_inc_Public</td>
+</tr>
+<tr>
+<td>0PS6g000002r0yMGAQ</td>
+<td>DocuSign_User</td>
+</tr>
+<tr>
+<td>0PS6g000002r0yLGAQ</td>
+<td>DocuSign_Sender</td>
+</tr>
+<tr>
+<td>0PS6g000002r0yKGAQ</td>
+<td>DocuSign_Administrator</td>
+</tr>
+<tr>
+<td>0PS6g000002r44JGAQ</td>
+<td>X00e6g000000ZdQDAA0 <em>(profile-linked PS for uLab Sales Manager)</em></td>
+</tr>
+<tr>
+<td>0PS6g000002rLqOGAU</td>
+<td>X00e6g000000ZgPEAA0 <em>(profile-linked PS for uLab Clinical Training)</em></td>
+</tr>
+<tr>
+<td>0PS6g000002rLq9GAE</td>
+<td>X00e6g000000ZgOzAAK <em>(profile-linked PS for uLab Client Services)</em></td>
+</tr>
+<tr>
+<td>0PS6g000000XxhwGAC</td>
+<td>Pardot</td>
+</tr>
+<tr>
+<td>0PS6g000000XxhyGAC</td>
+<td>Pardot_Integration_User</td>
+</tr>
+<tr>
+<td>0PS6g0000044irmGAA</td>
+<td>X00e6g000000ypWQAAY <em>(profile-linked PS for uLab Marketing)</em></td>
+</tr>
+<tr>
+<td>0PS6g000002rxA1GAI</td>
+<td>X00e6g000000ZmnDAAS <em>(profile-linked PS for uLab Finance &amp; HR)</em></td>
+</tr>
+<tr>
+<td>0PS6g0000044hfEGAQ</td>
+<td>Update_Agreement_Fields</td>
+</tr>
+<tr>
+<td>0PS6g000004YwnPGAS</td>
+<td>X00e6g000000vW1zAAE <em>(profile-linked PS for uLab uAssist Team)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004YzaXGAS</td>
+<td>uAssistant_Assignment</td>
+</tr>
+<tr>
+<td>0PS6g000004YzmsGAC</td>
+<td>Encrypted_Field_Access</td>
+</tr>
+<tr>
+<td>0PS6g000004w9ClGAI</td>
+<td>Exec_Access</td>
+</tr>
+<tr>
+<td>0PS6g000004Us8FGAS</td>
+<td>Custom_Box_Object_Access</td>
+</tr>
+<tr>
+<td>0PS6g000004wAuHGAU</td>
+<td>CRB_Permission</td>
+</tr>
+<tr>
+<td>0PS6g000004UmnuGAC</td>
+<td>SKU_Requests_Access</td>
+</tr>
+<tr>
+<td>0PS6g000004EEwKGAW</td>
+<td>X00e6g000000efgEAAQ <em>(profile-linked PS for MFG DC Basic)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004EEvWGAW</td>
+<td>Access_to_Orders</td>
+</tr>
+<tr>
+<td>0PS6g000004EEwAGAW</td>
+<td>Access_to_RMAs</td>
+</tr>
+<tr>
+<td>0PS6g000004UmdpGAC</td>
+<td>X00e6g000000FsqlAAC <em>(profile-linked PS for uLab Ops Management)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004YxDDGA0</td>
+<td>View_Marketing_Rewards_Associations</td>
+</tr>
+<tr>
+<td>0PS6g000004YxCyGAK</td>
+<td>Create_Update_Marketing_Rewards</td>
+</tr>
+<tr>
+<td>0PS6g000004YvKxGAK</td>
+<td>Create_Internal_Sales_Orders</td>
+</tr>
+<tr>
+<td>0PS6g000004Yds9GAC</td>
+<td>uLab_uPP_Tier_Update</td>
+</tr>
+<tr>
+<td>0PS6g000004lgoRGAQ</td>
+<td>Company_Training_Field_Access</td>
+</tr>
+<tr>
+<td>0PS6g000004UsHTGA0</td>
+<td>SFMaps</td>
+</tr>
+<tr>
+<td>0PS6g000004Z1dpGAC</td>
+<td>uAssist_Services</td>
+</tr>
+<tr>
+<td>0PS6g000004wSlsGAE</td>
+<td>Access_to_uAssist</td>
+</tr>
+<tr>
+<td>0PS6g000004wTYpGAM</td>
+<td>AccountEngagementUser</td>
+</tr>
+<tr>
+<td>0PS6g000004wUjBGAU</td>
+<td>X00e6g000002brWXAAY <em>(profile-linked PS for uLab DC SW Engineering)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004wUjGGAU</td>
+<td>X00e6g000002brWcAAI <em>(profile-linked PS for MFG CRB Profile)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004wThdGAE</td>
+<td>X00e6g000002brEDAAY <em>(profile-linked PS for uLab Area Sales Directors)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004wTwsGAE</td>
+<td>X00e6g000002brHvAAI <em>(profile-linked PS for uLab SW Engineering)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004wTKOGA2</td>
+<td>X00e6g000002br4vAAA <em>(profile-linked PS for uLab CFO)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004YzC6GAK</td>
+<td>X00e6g000000vWjqAAE <em>(profile-linked PS for uLab uAssist Lead &amp; Sr. Trainer)</em></td>
+</tr>
+<tr>
+<td>0PS6g0000048zRuGAI</td>
+<td>X00e6g000000aHxOAAU <em>(profile-linked PS for uLab Quality &amp; Regulatory)</em></td>
+</tr>
+<tr>
+<td>0PS6g00000495TuGAI</td>
+<td>Patient_Name_Mask</td>
+</tr>
+<tr>
+<td>0PS6g000004w9g8GAA</td>
+<td>Case_to_Complaint</td>
+</tr>
+<tr>
+<td>0PS6g000004w9p0GAA</td>
+<td>Access_to_Promo_Records_Items</td>
+</tr>
+<tr>
+<td>0PS6g000004YvFNGA0</td>
+<td>Delete_Promo_Records</td>
+</tr>
+<tr>
+<td>0PS6g000004MrcfGAC</td>
+<td>Support_Case_Access</td>
+</tr>
+<tr>
+<td>0PS6g000004gbP7GAI</td>
+<td>View_and_Edit_Accounts_Contacts_and_Leads</td>
+</tr>
+<tr>
+<td>0PS6g000004lfozGAA</td>
+<td>X00e6g000000SX2AAAW <em>(profile-linked PS for uLab SysAdmin)</em></td>
+</tr>
+<tr>
+<td>0PS6g000002gozzGAA</td>
+<td>X00ex00000018ozT <em>(System/integration linked PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000002skrWGAQ</td>
+<td>X00e6g000000ZvLpAAK <em>(profile-linked PS for SysAdmin)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004Yz3rGAC</td>
+<td>X00e6g000000vWfOAAU <em>(ANZ Finance &amp; HR PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004Yz41GAC</td>
+<td>X00e6g000000vWfYAAU <em>(ANZ Clinical Training PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004Yz3wGAC</td>
+<td>X00e6g000000vWfTAAU <em>(ANZ Sales Manager PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004YxXDGA0</td>
+<td>X00e6g000000vWBQAA2 <em>(uLab IT PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004YxZOGA0</td>
+<td>X00e6g000000vWCOAA2 <em>(IdeasTeam PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004Z25zGAC</td>
+<td>X00e6g000000vXErAAM <em>(uLab Finance Analytics PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004dZz5GAE</td>
+<td>Absorb_LMS_API_Baseline</td>
+</tr>
+<tr>
+<td>0PS6g000004dZz8GAE</td>
+<td>Absorb_LMS_Enroll_Salesforce_Users</td>
+</tr>
+<tr>
+<td>0PS6g000004dZzAGAU</td>
+<td>Absorb_LMS_Standard_User_Baseline</td>
+</tr>
+<tr>
+<td>0PS6g000004daeGGAQ</td>
+<td>Absorb_LMS_Standard_User_Complete</td>
+</tr>
+<tr>
+<td>0PS6g000004dae6GAA</td>
+<td>Absorb_LMS_Administration_Complete</td>
+</tr>
+<tr>
+<td>0PS6g000004daeBGAQ</td>
+<td>Absorb_LMS_Sales_Ops_Complete</td>
+</tr>
+<tr>
+<td>0PS6g000004dabbGAA</td>
+<td>Create_Update_Program_Bundle_Associations</td>
+</tr>
+<tr>
+<td>0PS6g000004lhv5GAA</td>
+<td>Access_to_Customer_Sales_Order</td>
+</tr>
+<tr>
+<td>0PS6g000004YwHhGAK</td>
+<td>SW_Team_CRB_Permission</td>
+</tr>
+<tr>
+<td>0PS6g000004wUKzGAM</td>
+<td>Partnership_object_access</td>
+</tr>
+<tr>
+<td>0PS6g000004wUgHGAU</td>
+<td>X00e6g000002brVKAAY <em>(uAssist CRB Team PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004YzqaGAC</td>
+<td>Inside_Sales_Target</td>
+</tr>
+<tr>
+<td>0PS6g0000044maAGAQ</td>
+<td>X00e6g000000yruQAAQ <em>(Identity User PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000000YWBgGAO</td>
+<td>STL_CAP_Edit_permission</td>
+</tr>
+<tr>
+<td>0PS6g000002gp0BGAQ</td>
+<td>Sales_User</td>
+</tr>
+<tr>
+<td>0PS6g000004lgoqGAA</td>
+<td>Area_Code_Queue</td>
+</tr>
+<tr>
+<td>0PS6g000004dd8sGAA</td>
+<td>Xact_Dot_Compliance_Complaints</td>
+</tr>
+<tr>
+<td>0PS6g000004Yvp4GAC</td>
+<td>Pod_Access_to_Sales_Orders</td>
+</tr>
+<tr>
+<td>0PS6g000004dZHKGA2</td>
+<td>Edit_access_on_New_Feature_Associations</td>
+</tr>
+<tr>
+<td>0PS6g000004Yv5cGAC</td>
+<td>xact_Document_Revision_Protocol_Execution</td>
+</tr>
+<tr>
+<td>0PS6g000004wT6lGAE</td>
+<td>Access_to_Marketing_Team</td>
+</tr>
+<tr>
+<td>0PS6g000004dZz9GAE</td>
+<td>Absorb_LMS_Sales_Ops_Baseline</td>
+</tr>
+<tr>
+<td>0PS6g000004dZz6GAE</td>
+<td>Absorb_LMS_Administration_Baseline</td>
+</tr>
+<tr>
+<td>0PS6g000004dZz7GAE</td>
+<td>Absorb_LMS_Community_User_Baseline</td>
+</tr>
+<tr>
+<td>0PS6g000004dae1GAA</td>
+<td>Absorb_LMS_API_Complete</td>
+</tr>
+<tr>
+<td>0PS6g00000498OOGAY</td>
+<td>Account_Contact_Management</td>
+</tr>
+<tr>
+<td>0PS6g00000498OhGAI</td>
+<td>Dot_Compliance_QA</td>
+</tr>
+<tr>
+<td>0PS6g00000498OmGAI</td>
+<td>Training_Coordinator</td>
+</tr>
+<tr>
+<td>0PS6g00000498OQGAY</td>
+<td>Document_Center</td>
+</tr>
+<tr>
+<td>0PS6g00000498OSGAY</td>
+<td>Dot_Compliance_Audit_Creator</td>
+</tr>
+<tr>
+<td>0PS6g00000498OWGAY</td>
+<td>Dot_Compliance_Classroom_Trainer</td>
+</tr>
+<tr>
+<td>0PS6g00000498OgGAI</td>
+<td>Dot_Compliance_Protocol_Builder</td>
+</tr>
+<tr>
+<td>0PS6g00000498OiGAI</td>
+<td>Dot_Compliance_Supplier</td>
+</tr>
+<tr>
+<td>0PS6g00000498OYGAY</td>
+<td>Dot_Compliance_Document_Contributor</td>
+</tr>
+<tr>
+<td>0PS6g00000498OcGAI</td>
+<td>Dot_Compliance_Maintenance_Creator</td>
+</tr>
+<tr>
+<td>0PS6g00000498OVGAY</td>
+<td>Dot_Compliance_Batch_Management_ReadOnly</td>
+</tr>
+<tr>
+<td>0PS6g00000498OUGAY</td>
+<td>Dot_Compliance_Batch_Management_Creator</td>
+</tr>
+<tr>
+<td>0PS6g00000498Y4GAI</td>
+<td>Dot_Compliance_Standard</td>
+</tr>
+<tr>
+<td>0PS6g000004dZVJGA2</td>
+<td>Edit_Permission_on_COPA</td>
+</tr>
+<tr>
+<td>0PSRf0000005NSEOA2</td>
+<td>ActiveCampaign_Standard_User</td>
+</tr>
+<tr>
+<td>0PSRf0000005uxdOAA</td>
+<td>uAssist_Staus_Api_User</td>
+</tr>
+<tr>
+<td>0PSRh0000001uo9OAA</td>
+<td>Cancel_Bundles_on_Case</td>
+</tr>
+<tr>
+<td>0PSRh00000077mLOAQ</td>
+<td>Chat_Functionality_Access</td>
+</tr>
+<tr>
+<td>0PSRh0000009y3NOAQ</td>
+<td>SFMapsPlatformIntegrationUser</td>
+</tr>
+<tr>
+<td>0PSRf0000006uAnOAI</td>
+<td>Partner_Affiliation_object_access</td>
+</tr>
+<tr>
+<td>0PSRf0000006jiPOAQ</td>
+<td>Create_MRA_Records</td>
+</tr>
+<tr>
+<td>0PSRh0000000dz3OAA</td>
+<td>Read_access_on_New_Feature_Associations</td>
+</tr>
+<tr>
+<td>0PSRh0000003aWnOAI</td>
+<td>Edit_Classic_Templates</td>
+</tr>
+<tr>
+<td>0PSRh0000002aSPOAY</td>
+<td>X00eRh000004UnAjIAK <em>(uLab Finance Analytics East PS)</em></td>
+</tr>
+<tr>
+<td>0PSRh0000000h6bOAA</td>
+<td>Dot_C_BasicLight</td>
+</tr>
+<tr>
+<td>0PSRh00000030ebOAA</td>
+<td>X00eRh000005Ksz3IAC <em>(AA Client Services PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000001c9FfGAI</td>
+<td>SalesConsoleUser</td>
+</tr>
+<tr>
+<td>0PS6g000001c9FgGAI</td>
+<td>SalesUserPsl</td>
+</tr>
+<tr>
+<td>0PS6g000004wTj0GAE</td>
+<td>Integration_Flag</td>
+</tr>
+<tr>
+<td>0PS6g000004wUKaGAM</td>
+<td>Permission_to_Delete_MRA_REcords</td>
+</tr>
+<tr>
+<td>0PS6g000004wUUQGA2</td>
+<td>PSG_for_Profile_uLab_uAssist_Team</td>
+</tr>
+<tr>
+<td>0PS6g000004Z1bFGAS</td>
+<td>Address_ID_Visibility</td>
+</tr>
+<tr>
+<td>0PS6g000004Z1bKGAS</td>
+<td>X00e6g000000vX7uAAE <em>(uLab DC IT PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004ZI3xGAG</td>
+<td>Set_uAssist_VIP_Status_on_Company</td>
+</tr>
+<tr>
+<td>0PS6g000004wTz3GAE</td>
+<td>Access_to_uAssist_workflow_and_Metrics</td>
+</tr>
+<tr>
+<td>0PS6g000000XxwwGAC</td>
+<td>X00e6g000000gu0QAAQ <em>(uLab CS Management PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004w8iyGAA</td>
+<td>PS_Rollup_Helper_All_Access</td>
+</tr>
+<tr>
+<td>0PS6g000004YurVGAS</td>
+<td>X00e6g000000vV2sAAE <em>(uLab Strategic Sales Manager PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004wSwbGAE</td>
+<td>X00e6g000002bqzbAAA <em>(uLab Sr VP of Sales PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004YwUIGA0</td>
+<td>X00e6g000000vVsxAAE <em>(uLab Inside Sales Manager PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004EFziGAG</td>
+<td>X00e6g000000eg5CAAQ <em>(MFG DC MGR Profile PS)</em></td>
+</tr>
+<tr>
+<td>0PS6g000004gcXBGAY</td>
+<td>EinsteinSearch</td>
+</tr>
+</tbody></table>
+<h3>PermissionSetGroup ID → MasterLabel</h3>
+<table>
+<thead>
+<tr>
+<th>PSG ID</th>
+<th>MasterLabel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0PG6g000000XbRvGAK</td>
+<td>PSG for Profile uLab uAssist Team</td>
+</tr>
+<tr>
+<td>0PG6g000000XbS0GAK</td>
+<td>PSG for Profile uLab Quality &amp; Regulatory</td>
+</tr>
+<tr>
+<td>0PGRh00000001lhOAA</td>
+<td>Dot C Basic-Light</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Consolidated Table — Active Users Only</h2>
+<blockquote>
+<p><strong>128 active users</strong> — sorted by Profile → Username</p>
+</blockquote>
+<h3>Key Permission Set Name Abbreviations</h3>
+<table>
+<thead>
+<tr>
+<th>Abbreviation</th>
+<th>Full Name</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DC-Basic</td>
+<td>X00e6g000000ytTvAAI (Dot Compliance Basic Profile PS)</td>
+</tr>
+<tr>
+<td>DC-Light</td>
+<td>Dot_Compliance_Light</td>
+</tr>
+<tr>
+<td>DC-BasicPerm</td>
+<td>Dot_Basic_Permission</td>
+</tr>
+<tr>
+<td>Edic-Reports</td>
+<td>Edit_Reports_Dashboards</td>
+</tr>
+<tr>
+<td>EdRep-Pub</td>
+<td>Edit_Reports_Dashboards_inc_Public</td>
+</tr>
+<tr>
+<td>DS-User</td>
+<td>DocuSign_User</td>
+</tr>
+<tr>
+<td>DS-Send</td>
+<td>DocuSign_Sender</td>
+</tr>
+<tr>
+<td>DS-Admin</td>
+<td>DocuSign_Administrator</td>
+</tr>
+<tr>
+<td>Pardot</td>
+<td>Pardot</td>
+</tr>
+<tr>
+<td>Patient-Mask</td>
+<td>Patient_Name_Mask</td>
+</tr>
+<tr>
+<td>AcctEng</td>
+<td>AccountEngagementUser</td>
+</tr>
+<tr>
+<td>Upd-Agree</td>
+<td>Update_Agreement_Fields</td>
+</tr>
+<tr>
+<td>MktgRewards</td>
+<td>View_Marketing_Rewards_Associations</td>
+</tr>
+<tr>
+<td>Crt-Mktg</td>
+<td>Create_Update_Marketing_Rewards</td>
+</tr>
+<tr>
+<td>Cust-Box</td>
+<td>Custom_Box_Object_Access</td>
+</tr>
+<tr>
+<td>CRB</td>
+<td>CRB_Permission</td>
+</tr>
+<tr>
+<td>SFMaps</td>
+<td>SFMapsPlatformIntegrationUser</td>
+</tr>
+<tr>
+<td>Chats</td>
+<td>Chat_Functionality_Access</td>
+</tr>
+<tr>
+<td>uAssignPS</td>
+<td>uAssistant_Assignment</td>
+</tr>
+<tr>
+<td>EncField</td>
+<td>Encrypted_Field_Access</td>
+</tr>
+<tr>
+<td>uAssist-Svc</td>
+<td>Access_to_uAssist</td>
+</tr>
+<tr>
+<td>Exec-Access</td>
+<td>Exec_Access</td>
+</tr>
+<tr>
+<td>SKU-Req</td>
+<td>SKU_Requests_Access</td>
+</tr>
+<tr>
+<td>Absrb-Std</td>
+<td>Absorb_LMS_Standard_User_Complete</td>
+</tr>
+<tr>
+<td>Absrb-Sales</td>
+<td>Absorb_LMS_Sales_Ops_Complete</td>
+</tr>
+<tr>
+<td>Absrb-API</td>
+<td>Absorb_LMS_API_Complete</td>
+</tr>
+<tr>
+<td>Absrb-Admin</td>
+<td>Absorb_LMS_Administration_Complete</td>
+</tr>
+<tr>
+<td>Absrb-Std-B</td>
+<td>Absorb_LMS_Standard_User_Baseline</td>
+</tr>
+<tr>
+<td>Absrb-API-B</td>
+<td>Absorb_LMS_API_Baseline</td>
+</tr>
+<tr>
+<td>Absrb-Sales-B</td>
+<td>Absorb_LMS_Sales_Ops_Baseline</td>
+</tr>
+<tr>
+<td>Absrb-Admin-B</td>
+<td>Absorb_LMS_Administration_Baseline</td>
+</tr>
+<tr>
+<td>Absrb-Comm-B</td>
+<td>Absorb_LMS_Community_User_Baseline</td>
+</tr>
+<tr>
+<td>SalesConsole</td>
+<td>SalesConsoleUser</td>
+</tr>
+<tr>
+<td>SalesUserPsl</td>
+<td>SalesUserPsl</td>
+</tr>
+<tr>
+<td>Promo-Access</td>
+<td>Access_to_Promo_Records_Items</td>
+</tr>
+<tr>
+<td>Del-Promo</td>
+<td>Delete_Promo_Records</td>
+</tr>
+<tr>
+<td>Box-Access</td>
+<td>Custom_Box_Object_Access</td>
+</tr>
+<tr>
+<td>Co-Training</td>
+<td>Company_Training_Field_Access</td>
+</tr>
+<tr>
+<td>Pod-SalesOrd</td>
+<td>Pod_Access_to_Sales_Orders</td>
+</tr>
+<tr>
+<td>Int-Sales-Tgt</td>
+<td>Inside_Sales_Target</td>
+</tr>
+<tr>
+<td>uAssist-WF</td>
+<td>Access_to_uAssist_workflow_and_Metrics</td>
+</tr>
+<tr>
+<td>Set-uAssVIP</td>
+<td>Set_uAssist_VIP_Status_on_Company</td>
+</tr>
+<tr>
+<td>uAssist-Stus</td>
+<td>uAssist_Staus_Api_User</td>
+</tr>
+<tr>
+<td>Block-InProg</td>
+<td>Block_InProgress_Update</td>
+</tr>
+<tr>
+<td>Cncl-Bundle</td>
+<td>Cancel_Bundles_on_Case</td>
+</tr>
+<tr>
+<td>Crt-Int-Ord</td>
+<td>Create_Internal_Sales_Orders</td>
+</tr>
+<tr>
+<td>Acct-Cont</td>
+<td>Account_Contact_Management</td>
+</tr>
+<tr>
+<td>DC-StdProfile</td>
+<td>Dot_Compliance_Standard</td>
+</tr>
+<tr>
+<td>DC-QA</td>
+<td>Dot_Compliance_QA</td>
+</tr>
+<tr>
+<td>DC-TrainCoord</td>
+<td>Training_Coordinator</td>
+</tr>
+<tr>
+<td>DC-DocCenter</td>
+<td>Document_Center</td>
+</tr>
+<tr>
+<td>DC-AuditCrt</td>
+<td>Dot_Compliance_Audit_Creator</td>
+</tr>
+<tr>
+<td>DC-Classroom</td>
+<td>Dot_Compliance_Classroom_Trainer</td>
+</tr>
+<tr>
+<td>DC-ProtoBuild</td>
+<td>Dot_Compliance_Protocol_Builder</td>
+</tr>
+<tr>
+<td>DC-Supplier</td>
+<td>Dot_Compliance_Supplier</td>
+</tr>
+<tr>
+<td>DC-DocContrib</td>
+<td>Dot_Compliance_Document_Contributor</td>
+</tr>
+<tr>
+<td>DC-MaintCrt</td>
+<td>Dot_Compliance_Maintenance_Creator</td>
+</tr>
+<tr>
+<td>DC-BatchCrt</td>
+<td>Dot_Compliance_Batch_Management_Creator</td>
+</tr>
+<tr>
+<td>DC-BatchRO</td>
+<td>Dot_Compliance_Batch_Management_ReadOnly</td>
+</tr>
+<tr>
+<td>DC-Xact-Comp</td>
+<td>Xact_Dot_Compliance_Complaints</td>
+</tr>
+<tr>
+<td>xact-DocRev</td>
+<td>xact_Document_Revision_Protocol_Execution</td>
+</tr>
+<tr>
+<td>NewFeat-Edit</td>
+<td>Edit_access_on_New_Feature_Associations</td>
+</tr>
+<tr>
+<td>NewFeat-Read</td>
+<td>Read_access_on_New_Feature_Associations</td>
+</tr>
+<tr>
+<td>Partner-Aff</td>
+<td>Partner_Affiliation_object_access</td>
+</tr>
+<tr>
+<td>Crt-MRA</td>
+<td>Create_MRA_Records</td>
+</tr>
+<tr>
+<td>Del-MRA</td>
+<td>Permission_to_Delete_MRA_REcords</td>
+</tr>
+<tr>
+<td>Part-Obj</td>
+<td>Partnership_object_access</td>
+</tr>
+<tr>
+<td>Addr-ID-Vis</td>
+<td>Address_ID_Visibility</td>
+</tr>
+<tr>
+<td>uLab-DC-IT</td>
+<td>X00e6g000000vX7uAAE</td>
+</tr>
+<tr>
+<td>AA-CS</td>
+<td>X00eRh000005Ksz3IAC (AA Client Services PS)</td>
+</tr>
+<tr>
+<td>Fin-Anlyt-E</td>
+<td>X00eRh000004UnAjIAK (uLab Finance Analytics East PS)</td>
+</tr>
+<tr>
+<td>SwTeam-CRB</td>
+<td>SW_Team_CRB_Permission</td>
+</tr>
+<tr>
+<td>Mktg-Team</td>
+<td>Access_to_Marketing_Team</td>
+</tr>
+<tr>
+<td>Int-Flag</td>
+<td>Integration_Flag</td>
+</tr>
+<tr>
+<td>Cust-SalesOrd</td>
+<td>Access_to_Customer_Sales_Order</td>
+</tr>
+<tr>
+<td>EditCopa</td>
+<td>Edit_Permission_on_COPA</td>
+</tr>
+<tr>
+<td>SptCase</td>
+<td>Support_Case_Access</td>
+</tr>
+<tr>
+<td>BundAssoc</td>
+<td>Create_Update_Program_Bundle_Associations</td>
+</tr>
+<tr>
+<td>STLCAP</td>
+<td>STL_CAP_Edit_permission</td>
+</tr>
+<tr>
+<td>PS-RollupAll</td>
+<td>PS_Rollup_Helper_All_Access</td>
+</tr>
+<tr>
+<td>Set-Audit</td>
+<td>Set_Audit_Fields</td>
+</tr>
+<tr>
+<td>Manage-Users</td>
+<td>Manage_Users</td>
+</tr>
+<tr>
+<td>Sales-User</td>
+<td>Sales_User</td>
+</tr>
+<tr>
+<td>uPP-Tier</td>
+<td>uLab_uPP_Tier_Update</td>
+</tr>
+<tr>
+<td>EinSearch</td>
+<td>EinsteinSearch</td>
+</tr>
+<tr>
+<td>AreaCodeQ</td>
+<td>Area_Code_Queue</td>
+</tr>
+<tr>
+<td>Edit-Classic</td>
+<td>Edit_Classic_Templates</td>
+</tr>
+<tr>
+<td>ActvCmpgn</td>
+<td>ActiveCampaign_Standard_User</td>
+</tr>
+</tbody></table>
+<hr>
+<h3>User Table by Profile</h3>
+<table>
+<thead>
+<tr>
+<th>Full Name</th>
+<th>Username</th>
+<th>Alias</th>
+<th>Profile</th>
+<th>Role</th>
+<th>uAssistant</th>
+<th>Permission Sets</th>
+<th>PSGs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AA Client Services Profile</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Joanne Padula</td>
+<td><a href="mailto:joanne.padula@angelaligner.com">joanne.padula@angelaligner.com</a></td>
+<td>JPadula</td>
+<td>AA Client Services</td>
+<td>AA CS</td>
+<td>—</td>
+<td>AA-CS, Patient_Name_Mask, Absorb_LMS_Standard_User_Complete, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Analytics Cloud Security/Integration</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Integration User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>integ</td>
+<td>Analytics Cloud Integration User</td>
+<td>—</td>
+<td>—</td>
+<td>X00e6g000000h562AAA</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Security User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>sec</td>
+<td>Analytics Cloud Security User</td>
+<td>—</td>
+<td>—</td>
+<td>X00e6g000000h561AAA</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Dot Compliance Basic Profile</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Alex Riley</td>
+<td><a href="mailto:alex.riley@ulabsystems.com">alex.riley@ulabsystems.com</a></td>
+<td>AlexR</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Software Engineer</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Chandra Freeman</td>
+<td><a href="mailto:chandra@ulabsystems.com">chandra@ulabsystems.com</a></td>
+<td>Chandra</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Technician II</td>
+<td>—</td>
+<td>DC-Basic</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Charlie Wen</td>
+<td><a href="mailto:charlie@ulabsystems.com">charlie@ulabsystems.com</a></td>
+<td>Charlie</td>
+<td>Dot Compliance Basic Profile</td>
+<td>President &amp; CTO</td>
+<td>—</td>
+<td>DC-Basic, Edit_Reports_Dashboards, DC-BasicPerm, DC-Light, DC-DocContrib, Exec_Access, SFMapsPlatformIntegrationUser, uLab_uPP_Tier_Update</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Dawn Weakland</td>
+<td><a href="mailto:dawn.weakland@ulabsystems.com">dawn.weakland@ulabsystems.com</a></td>
+<td>DWeak</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Quality Control Inspector</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light, Access_to_RMAs</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Eligah Sledge</td>
+<td><a href="mailto:eligah.sledge@ulabsystems.com">eligah.sledge@ulabsystems.com</a></td>
+<td>eligah</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Support Specialist</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Frank Wu</td>
+<td><a href="mailto:fuming@ulabsystems.com">fuming@ulabsystems.com</a></td>
+<td>Frank</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Sr. Director of SW Engineering</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Gary Les</td>
+<td><a href="mailto:gary.les@ulabsystems.com">gary.les@ulabsystems.com</a></td>
+<td>GaryL</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Chief Executive Officer</td>
+<td>—</td>
+<td>DC-Basic, Edit_Reports_Dashboards, Exec_Access, View_Marketing_Rewards_Associations, DC-BasicPerm, DC-Light, Absorb_LMS_Standard_User_Baseline, SFMapsPlatformIntegrationUser, Absorb_LMS_Standard_User_Complete</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jeff Britton</td>
+<td><a href="mailto:jeff.britton@ulabsystems.com">jeff.britton@ulabsystems.com</a></td>
+<td>JBrit</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light</td>
+<td>Dot C Basic-Light</td>
+</tr>
+<tr>
+<td>Jing Yang</td>
+<td><a href="mailto:jing.yang@ulabsystems.com">jing.yang@ulabsystems.com</a></td>
+<td>JYang</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Software Engineer</td>
+<td>—</td>
+<td>DC-Basic</td>
+<td>—</td>
+</tr>
+<tr>
+<td>John Cortes Perez</td>
+<td><a href="mailto:john.perez@ulabsystems.com">john.perez@ulabsystems.com</a></td>
+<td>JCPerez</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>John Namoc</td>
+<td><a href="mailto:john.namoc@ulabsystems.com">john.namoc@ulabsystems.com</a></td>
+<td>JN</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Support Specialist</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jonathan Wilkes</td>
+<td><a href="mailto:jonathan.wilkes@ulabsystems.com">jonathan.wilkes@ulabsystems.com</a></td>
+<td>JWilkes</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Technician II</td>
+<td>—</td>
+<td>DC-Basic</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Mandy Levi</td>
+<td><a href="mailto:mandy.levi@ulabsystems.com">mandy.levi@ulabsystems.com</a></td>
+<td>MandyL</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Human Resource &amp; Office Manager</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Mia Li</td>
+<td><a href="mailto:mia.li@ulabsystems.com">mia.li@ulabsystems.com</a></td>
+<td>MLi</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Sr Director, Regulatory Affairs and Quality Assurance</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Romulus Flores</td>
+<td><a href="mailto:romulus.flores@ulabsystems.com">romulus.flores@ulabsystems.com</a></td>
+<td>RFlores</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Support Specialist</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Simone Park</td>
+<td><a href="mailto:simone.park@ulabsystems.com">simone.park@ulabsystems.com</a></td>
+<td>PSimone</td>
+<td>Dot Compliance Basic Profile</td>
+<td>UI Designer</td>
+<td>—</td>
+<td>DC-Basic, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Stephen Rutledge</td>
+<td><a href="mailto:stephen@ulabsystems.com">stephen@ulabsystems.com</a></td>
+<td>Stephen</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>DC-Basic</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Van Cochran</td>
+<td><a href="mailto:van@ulabsystems.com">van@ulabsystems.com</a></td>
+<td>Van</td>
+<td>Dot Compliance Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>DC-Basic</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>IdeasTeam</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Karthikeyan Gandhi</td>
+<td><a href="mailto:karthikeyan.gandhi@ulabsystems.com">karthikeyan.gandhi@ulabsystems.com</a></td>
+<td>KGandhi</td>
+<td>IdeasTeam</td>
+<td>IT Consultant</td>
+<td>—</td>
+<td>X00e6g000000vWCOAA2, Access_to_Promo_Records_Items</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Monish Bakthavachalam</td>
+<td><a href="mailto:monish.bakthavachalam@ulabsystems.com">monish.bakthavachalam@ulabsystems.com</a></td>
+<td>Monish</td>
+<td>IdeasTeam</td>
+<td>IT Consultant</td>
+<td>—</td>
+<td>X00e6g000000vWCOAA2, Access_to_Promo_Records_Items</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>MFG CRB Profile</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Amber Fondren</td>
+<td><a href="mailto:amber.fondren@ulabsystems.com">amber.fondren@ulabsystems.com</a></td>
+<td>AFond</td>
+<td>MFG CRB Profile</td>
+<td>Associate Digital Dental Technician</td>
+<td>—</td>
+<td>X00e6g000002brWcAAI, CRB_Permission, Dot_Basic_Permission, Dot_Compliance_Light, Custom_Box_Object_Access, uAssistant_Assignment, Encrypted_Field_Access, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Colby Copeland</td>
+<td><a href="mailto:colby.copeland@ulabsystems.com">colby.copeland@ulabsystems.com</a></td>
+<td>ColbyC</td>
+<td>MFG CRB Profile</td>
+<td>Associate Digital Dental Technician</td>
+<td>—</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, CRB_Permission, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cristopher Bermeo</td>
+<td><a href="mailto:cristopher.bermeo@ulabsystems.com">cristopher.bermeo@ulabsystems.com</a></td>
+<td>CrisB</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, X00e6g000002brVKAAY (uAssist CRB Team), CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Douglas Kelly Shepherd</td>
+<td><a href="mailto:kelly@ulabsystems.com">kelly@ulabsystems.com</a></td>
+<td>Kelly</td>
+<td>MFG CRB Profile</td>
+<td>Manager of Manufacturing Operations</td>
+<td>—</td>
+<td>X00e6g000002brWcAAI, Custom_Box_Object_Access, X00e6g000002brVKAAY (uAssist CRB Team), CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Giovanni Freire</td>
+<td><a href="mailto:giovanni.freire@ulabsystems.com">giovanni.freire@ulabsystems.com</a></td>
+<td>Gio</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, X00e6g000002brVKAAY, CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Karla Bodero</td>
+<td><a href="mailto:karla.bodero@ulabsystems.com">karla.bodero@ulabsystems.com</a></td>
+<td>KBode</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, X00e6g000002brVKAAY, CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Maria Aguilar</td>
+<td><a href="mailto:maria.aguilar@ulabsystems.com">maria.aguilar@ulabsystems.com</a></td>
+<td>magui</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, X00e6g000002brVKAAY, CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Melany Sanchez</td>
+<td><a href="mailto:melany.sanchez@ulabsystems.com">melany.sanchez@ulabsystems.com</a></td>
+<td>MSanc</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, X00e6g000002brVKAAY, CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Parviz Casino</td>
+<td><a href="mailto:parviz.casino@ulabsystems.com">parviz.casino@ulabsystems.com</a></td>
+<td>pcasi</td>
+<td>MFG CRB Profile</td>
+<td>Associate Digital Dental Technician</td>
+<td>—</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, CRB_Permission, SFMapsPlatformIntegrationUser, X00e6g000002brVKAAY</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Ryan Eppenger</td>
+<td><a href="mailto:ryan.eppenger@ulabsystems.com">ryan.eppenger@ulabsystems.com</a></td>
+<td>RyanE</td>
+<td>MFG CRB Profile</td>
+<td>Manufacturing Support Specialist</td>
+<td>—</td>
+<td>X00e6g000002brWcAAI, Dot_Basic_Permission, Dot_Compliance_Light, CRB_Permission, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Will Guy</td>
+<td><a href="mailto:will.guy@ulabsystems.com">will.guy@ulabsystems.com</a></td>
+<td>Will G.</td>
+<td>MFG CRB Profile</td>
+<td>Operations Process Analyst</td>
+<td>—</td>
+<td>X00e6g000002brWcAAI, CRB_Permission, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>MFG DC Basic Profile</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Alvin Manalili</td>
+<td><a href="mailto:alvin.manalili@ulabsystems.com">alvin.manalili@ulabsystems.com</a></td>
+<td>AlvinM</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, Dot_Basic_Permission, Dot_Compliance_Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Brandon Church</td>
+<td><a href="mailto:brandon.church@ulabsystems.com">brandon.church@ulabsystems.com</a></td>
+<td>BChurch</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, Dot_Basic_Permission, Dot_Compliance_Light, CRB_Permission, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Brandon Irby</td>
+<td><a href="mailto:brandon@ulabsystems.com">brandon@ulabsystems.com</a></td>
+<td>brandon</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Support Specialist I</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, Dot_Basic_Permission, Dot_Compliance_Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Carlo Benito</td>
+<td><a href="mailto:carlo.benito@ulabsystems.com">carlo.benito@ulabsystems.com</a></td>
+<td>CarloB</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Technician I</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Edwin Ermitano</td>
+<td><a href="mailto:edwin.ermitano@ulabsystems.com">edwin.ermitano@ulabsystems.com</a></td>
+<td>EdwinE</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Technician II</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jonathan Rodgers</td>
+<td><a href="mailto:jonathan.rodgers@ulabsystems.com">jonathan.rodgers@ulabsystems.com</a></td>
+<td>JRod</td>
+<td>MFG DC Basic Profile</td>
+<td>Mechanical Engineer</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, Dot_Basic_Permission, Dot_Compliance_Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rodelio Matutino</td>
+<td><a href="mailto:rodelio.matutino@ulabsystems.com">rodelio.matutino@ulabsystems.com</a></td>
+<td>Rod</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Technician II</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Soraya Tedford</td>
+<td><a href="mailto:soraya.tedford@ulabsystems.com">soraya.tedford@ulabsystems.com</a></td>
+<td>sorayaT</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, Dot_Basic_Permission, Dot_Compliance_Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sylvia Powell</td>
+<td><a href="mailto:sylvia.powell@ulabsystems.com">sylvia.powell@ulabsystems.com</a></td>
+<td>PSylvia</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Support Specialist II</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, Dot_Basic_Permission, Dot_Compliance_Light, SFMapsPlatformIntegrationUser, Custom_Box_Object_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tai Nguyen</td>
+<td><a href="mailto:tai@ulabsystems.com">tai@ulabsystems.com</a></td>
+<td>Tai</td>
+<td>MFG DC Basic Profile</td>
+<td>Manufacturing Technician II</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>William Guerin</td>
+<td><a href="mailto:william.guerin@ulabsystems.com">william.guerin@ulabsystems.com</a></td>
+<td>WilliamG</td>
+<td>MFG DC Basic Profile</td>
+<td>Mechanical Engineer</td>
+<td>—</td>
+<td>X00e6g000000efgEAAQ, Dot_Basic_Permission, Dot_Compliance_Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>MFG DC MGR Profile</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dan Stearnes</td>
+<td><a href="mailto:dan.stearnes@ulabsystems.com">dan.stearnes@ulabsystems.com</a></td>
+<td>d</td>
+<td>MFG DC MGR Profile</td>
+<td>Principal Advisor Manufacturing and Quality</td>
+<td>—</td>
+<td>X00e6g000000eg5CAAQ, Dot_Basic_Permission, Dot_Compliance_Document_Contributor, Dot_Compliance_Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Sales Insights Integration User</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Insights Integration</td>
+<td><a href="mailto:insightsintegration@00d6g000003v4wgeaq.ext">insightsintegration@00d6g000003v4wgeaq.ext</a></td>
+<td>insights</td>
+<td>Sales Insights Integration User</td>
+<td>—</td>
+<td>—</td>
+<td>X00eRh000004VS2XIAW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>SmileDesignUniversity Profile</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SmileDesignUniversity Site Guest User</td>
+<td>smiledesignuniversity@...force.com</td>
+<td>guest</td>
+<td>SmileDesignUniversity Profile</td>
+<td>—</td>
+<td>—</td>
+<td>X00e6g000000nHJIAA2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>System Administrator</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Alberto Cordero</td>
+<td><a href="mailto:alberto.cordero@ulabsystems.com">alberto.cordero@ulabsystems.com</a></td>
+<td>mcord</td>
+<td>System Administrator</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00ex00000018ozT, DS-Admin, DS-Send, DS-User, Dot_Basic_Permission, Dot_Compliance_Light, Exec_Access, Case_to_Complaint, CRB_Permission, Access_to_uAssist_workflow_and_Metrics, Absorb_LMS_Administration_Complete, Absorb_LMS_Sales_Ops_Complete, Absorb_LMS_Standard_User_Complete, Absorb_LMS_API_Complete, Absorb_LMS_API_Baseline, Absorb_LMS_Community_User_Baseline, Absorb_LMS_Administration_Baseline, Absorb_LMS_Sales_Ops_Baseline, Absorb_LMS_Standard_User_Baseline, AccountEngagementUser, Patient_Name_Mask, Sales_User, EinsteinSearch, Access_to_Customer_Sales_Order, Edit_Reports_Dashboards, Area_Code_Queue, Manage_Users, uAssistant_Assignment, Create_Internal_Sales_Orders, Update_Agreement_Fields, Access_to_uAssist, COPA_Access, Edit_access_on_New_Feature_Associations, STL_CAP_Edit_permission, PS_Rollup_Helper_All_Access, Set_Audit_Fields, SFMapsPlatformIntegrationUser, Chat_Functionality_Access, Access_to_Promo_Records_Items, Custom_Box_Object_Access, Partnership_object_access, Cancel_Bundles_on_Case, Create_MRA_Records, Partner_Affiliation_object_access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>dot admin</td>
+<td><a href="mailto:dqs@dotbcs.com">dqs@dotbcs.com</a></td>
+<td>dadmi</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>—</td>
+<td>X00ex00000018ozT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Kasirajan Alayappan</td>
+<td><a href="mailto:kasirajan.alayappan@ulabsystems.com">kasirajan.alayappan@ulabsystems.com</a></td>
+<td>kalay</td>
+<td>System Administrator</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00ex00000018ozT, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Kaviya Natarajan</td>
+<td><a href="mailto:kaviyan@unitedtechno.com">kaviyan@unitedtechno.com</a></td>
+<td>knata</td>
+<td>System Administrator</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00ex00000018ozT, DS-Admin, DS-Send, DS-User, Dot_Basic_Permission, Dot_Compliance_Light, Dot_Compliance_QA, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Laya Nallavelli</td>
+<td><a href="mailto:laya.nallavelli@ulabsystems.com">laya.nallavelli@ulabsystems.com</a></td>
+<td>LayaN</td>
+<td>System Administrator</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00ex00000018ozT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Meshak Michel</td>
+<td><a href="mailto:meshakm@unitedtechno.com">meshakm@unitedtechno.com</a></td>
+<td>mmich</td>
+<td>System Administrator</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00ex00000018ozT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Ruben Smith</td>
+<td><a href="mailto:ruben@ulabsystems.com">ruben@ulabsystems.com</a></td>
+<td>Ruben</td>
+<td>System Administrator</td>
+<td>Director, Technology &amp; Services</td>
+<td>—</td>
+<td>X00ex00000018ozT, DS-Admin, DS-Send, DS-User, Dot_Basic_Permission, Dot_Compliance_Light, Exec_Access, Case_to_Complaint, CRB_Permission, Access_to_uAssist_workflow_and_Metrics, Absorb_LMS_Administration_Complete, Absorb_LMS_Sales_Ops_Complete, Absorb_LMS_Standard_User_Complete, Absorb_LMS_API_Complete, Absorb_LMS_API_Baseline, Absorb_LMS_Community_User_Baseline, Absorb_LMS_Administration_Baseline, Absorb_LMS_Sales_Ops_Baseline, Absorb_LMS_Standard_User_Baseline, AccountEngagementUser, Patient_Name_Mask, Sales_User, EinsteinSearch, Access_to_Customer_Sales_Order, Edit_Reports_Dashboards, Area_Code_Queue, Manage_Users, uAssistant_Assignment, Create_Internal_Sales_Orders, Update_Agreement_Fields, Access_to_uAssist, COPA_Access, Edit_access_on_New_Feature_Associations, STL_CAP_Edit_permission, PS_Rollup_Helper_All_Access, Set_Audit_Fields, SFMapsPlatformIntegrationUser, Chat_Functionality_Access, Access_to_Promo_Records_Items, Custom_Box_Object_Access, Partnership_object_access, Cancel_Bundles_on_Case, Absorb_LMS_Administration_Complete, Create_MRA_Records, Partner_Affiliation_object_access, Edit_Permission_on_COPA</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sandip Patel</td>
+<td><a href="mailto:sandip.patel@ulabsystems.com">sandip.patel@ulabsystems.com</a></td>
+<td>Sandip.P</td>
+<td>System Administrator</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00ex00000018ozT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Stephane Soucy</td>
+<td><a href="mailto:stephane@ulabsystems.com">stephane@ulabsystems.com</a></td>
+<td>SSoucy</td>
+<td>System Administrator</td>
+<td>Director of IT</td>
+<td>—</td>
+<td>X00ex00000018ozT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tam Vo</td>
+<td><a href="mailto:tam@ulabsystems.com">tam@ulabsystems.com</a></td>
+<td>Tam</td>
+<td>System Administrator</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00ex00000018ozT</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uAssist CRB Team</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Anibal Arteaga</td>
+<td><a href="mailto:anibal.arteaga@ulabsystems.com">anibal.arteaga@ulabsystems.com</a></td>
+<td>anibal</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brVKAAY, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, CRB_Permission, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cristhian Andrade</td>
+<td><a href="mailto:cristhian.andrade@ulabsystems.com">cristhian.andrade@ulabsystems.com</a></td>
+<td>CAndra</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Treatment Planner</td>
+<td>✅</td>
+<td>X00e6g000002brVKAAY, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>David Garcia</td>
+<td><a href="mailto:david.garcia@ulabsystems.com">david.garcia@ulabsystems.com</a></td>
+<td>DGarc</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brVKAAY, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, CRB_Permission</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Stephany Merizalde</td>
+<td><a href="mailto:stephany.merizalde@ulabsystems.com">stephany.merizalde@ulabsystems.com</a></td>
+<td>smeri</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000002brVKAAY, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, CRB_Permission</td>
+<td>PSG for Profile uLab uAssist Team</td>
+</tr>
+<tr>
+<td><strong>uLab ANZ Clinical Training &amp; Development</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Steve Sutherland</td>
+<td><a href="mailto:steve.sutherland@ulabsystems.com">steve.sutherland@ulabsystems.com</a></td>
+<td>SteveS</td>
+<td>uLab ANZ Clinical Training &amp; Development</td>
+<td>Development Specialist, ANZ</td>
+<td>—</td>
+<td>X00e6g000000vWfYAAU, Dot_Basic_Permission, Dot_Compliance_Light, DS-User, Account_Contact_Management, Create_Update_Marketing_Rewards, Patient_Name_Mask, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab ANZ Finance &amp; HR</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Jeanne Wu</td>
+<td><a href="mailto:junj.wu@ulabsystems.com">junj.wu@ulabsystems.com</a></td>
+<td>JWu</td>
+<td>uLab ANZ Finance &amp; HR</td>
+<td>Controller, ANZ</td>
+<td>—</td>
+<td>X00e6g000000vWfOAAU, Dot_Basic_Permission, Dot_Compliance_Light</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Area Sales Directors</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Joel Siegel</td>
+<td><a href="mailto:joel@ulabsystems.com">joel@ulabsystems.com</a></td>
+<td>Joel</td>
+<td>uLab Area Sales Directors</td>
+<td>Sales Director - East</td>
+<td>—</td>
+<td>X00e6g000002brEDAAY, DS-User, Pardot, Patient_Name_Mask, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rick Geracitano</td>
+<td><a href="mailto:rick@ulabsystems.com">rick@ulabsystems.com</a></td>
+<td>Rick</td>
+<td>uLab Area Sales Directors</td>
+<td>Sales Director - West</td>
+<td>—</td>
+<td>X00e6g000002brEDAAY, DS-User, Pardot, Patient_Name_Mask, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Chief Financial Officer</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hal Beckham</td>
+<td><a href="mailto:hal.beckham@ulabsystems.com">hal.beckham@ulabsystems.com</a></td>
+<td>Hal</td>
+<td>uLab Chief Financial officer</td>
+<td>Chief Financial Officer</td>
+<td>—</td>
+<td>X00e6g000002br4vAAA, Exec_Access, SKU_Requests_Access, View_Marketing_Rewards_Associations, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Michael Winburn</td>
+<td><a href="mailto:michael.winburn@ulabsystems.com">michael.winburn@ulabsystems.com</a></td>
+<td>MicWin</td>
+<td>uLab Chief Financial officer</td>
+<td>Chief Financial Officer</td>
+<td>—</td>
+<td>X00e6g000002br4vAAA, Exec_Access, SKU_Requests_Access, View_Marketing_Rewards_Associations, DC-BasicPerm, DC-Light, Dot_Compliance_Document_Contributor, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Client Services</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Elizabeth Zullo</td>
+<td><a href="mailto:elizabeth.zullo@ulabsystems.com">elizabeth.zullo@ulabsystems.com</a></td>
+<td>EZullo</td>
+<td>uLab Client Services</td>
+<td>Client Services Representative</td>
+<td>—</td>
+<td>X00e6g000000ZgOzAAK, Aligner_OEM_Support_Case, View_Marketing_Rewards_Associations, Partner_Affiliation_object_access, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lori Christian</td>
+<td><a href="mailto:lori@ulabsystems.com">lori@ulabsystems.com</a></td>
+<td>Lori</td>
+<td>uLab Client Services</td>
+<td>Client Services Representative</td>
+<td>—</td>
+<td>X00e6g000000ZgOzAAK, Cancel_Bundles_on_Case, Partnership_object_access, View_Marketing_Rewards_Associations, STL_CAP_Edit_permission, Create_Update_Marketing_Rewards, Patient_Name_Mask, Absorb_LMS_Standard_User_Complete, Read_access_on_New_Feature_Associations, Create_MRA_Records</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Michael Hawkey</td>
+<td><a href="mailto:michael.hawkey@ulabsystems.com">michael.hawkey@ulabsystems.com</a></td>
+<td>MHawk</td>
+<td>uLab Client Services</td>
+<td>Client Services Representative</td>
+<td>—</td>
+<td>X00e6g000000ZgOzAAK, Aligner_OEM_Support_Case, View_Marketing_Rewards_Associations, Absorb_LMS_API_Baseline, Absorb_LMS_Enroll_Salesforce_Users, Account_Contact_Management, Read_access_on_New_Feature_Associations, SFMapsPlatformIntegrationUser, Cancel_Bundles_on_Case</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Raven Swing</td>
+<td><a href="mailto:raven.swing@ulabsystems.com">raven.swing@ulabsystems.com</a></td>
+<td>Raven</td>
+<td>uLab Client Services</td>
+<td>Client Services Representative</td>
+<td>—</td>
+<td>X00e6g000000ZgOzAAK, View_Marketing_Rewards_Associations, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Clinical Training &amp; Development</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Janna Nelson</td>
+<td><a href="mailto:janna.nelson@ulabsystems.com">janna.nelson@ulabsystems.com</a></td>
+<td>Janna</td>
+<td>uLab Clinical Training &amp; Development</td>
+<td>Integration Specialist</td>
+<td>—</td>
+<td>X00e6g000000ZgPEAA0, Pod_Access_to_Sales_Orders, Pardot, View_Marketing_Rewards_Associations, Account_Contact_Management, Company_Training_Field_Access, Absorb_LMS_Standard_User_Complete, Area_Code_Queue, Partner_Affiliation_object_access, Read_access_on_New_Feature_Associations, uAssistant_Assignment</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jason Kirsch</td>
+<td><a href="mailto:jason.kirsch@ulabsystems.com">jason.kirsch@ulabsystems.com</a></td>
+<td>JKirsch</td>
+<td>uLab Clinical Training &amp; Development</td>
+<td>Integration Specialist</td>
+<td>—</td>
+<td>X00e6g000000ZgPEAA0, DS-User, Pardot, Patient_Name_Mask, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Pod_Access_to_Sales_Orders, Company_Training_Field_Access, Read_access_on_New_Feature_Associations, Partner_Affiliation_object_access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jennifer Bigelow</td>
+<td><a href="mailto:jennifer@ulabsystems.com">jennifer@ulabsystems.com</a></td>
+<td>Jennifer</td>
+<td>uLab Clinical Training &amp; Development</td>
+<td>Integration Specialist</td>
+<td>—</td>
+<td>X00e6g000000ZgPEAA0, Pardot, View_Marketing_Rewards_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Joy Hayes</td>
+<td><a href="mailto:joy@ulabsystems.com">joy@ulabsystems.com</a></td>
+<td>Joy</td>
+<td>uLab Clinical Training &amp; Development</td>
+<td>Marketing Manager</td>
+<td>✅</td>
+<td>X00e6g000000ZgPEAA0, Pardot, View_Marketing_Rewards_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Kathya Alferez</td>
+<td><a href="mailto:kathya.alferez@ulabsystems.com">kathya.alferez@ulabsystems.com</a></td>
+<td>Kathya</td>
+<td>uLab Clinical Training &amp; Development</td>
+<td>Integration Specialist</td>
+<td>—</td>
+<td>X00e6g000000ZgPEAA0, Patient_Name_Mask, Pardot, View_Marketing_Rewards_Associations, Account_Contact_Management, Company_Training_Field_Access, Area_Code_Queue, Partner_Affiliation_object_access, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab DC SW Engineering</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Andrew Liu</td>
+<td><a href="mailto:andrew@ulabsystems.com">andrew@ulabsystems.com</a></td>
+<td>Andrew</td>
+<td>uLab DC SW Engineering</td>
+<td>Director of SW Engineering China</td>
+<td>—</td>
+<td>X00e6g000002brWXAAY, Edit_Reports_Dashboards, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Dot_Compliance_Document_Contributor, SW_Team_CRB_Permission, Access_to_uAssist_workflow_and_Metrics, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Junru Zhao</td>
+<td><a href="mailto:junru@ulabsystems.com">junru@ulabsystems.com</a></td>
+<td>jzhao</td>
+<td>uLab DC SW Engineering</td>
+<td>Software Engineer</td>
+<td>—</td>
+<td>X00e6g000002brWXAAY, Edit_Reports_Dashboards, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Ray Ma</td>
+<td><a href="mailto:ray@ulabsystems.com">ray@ulabsystems.com</a></td>
+<td>Ray</td>
+<td>uLab DC SW Engineering</td>
+<td>Software Engineer</td>
+<td>—</td>
+<td>X00e6g000002brWXAAY, Edit_Reports_Dashboards, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, View_Marketing_Rewards_Associations, Case_to_Complaint, Absorb_LMS_Standard_User_Baseline, Account_Contact_Management, DC-BasicPerm, SFMapsPlatformIntegrationUser, Absorb_LMS_Standard_User_Complete</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Wei Hongyan</td>
+<td><a href="mailto:hongyan.wei@ulabsystems.com">hongyan.wei@ulabsystems.com</a></td>
+<td>Wei</td>
+<td>uLab Software Engineering</td>
+<td>Software Engineer</td>
+<td>—</td>
+<td>X00e6g000002brHvAAI, Edit_Reports_Dashboards, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Case_to_Complaint, Absorb_LMS_Standard_User_Baseline, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Finance &amp; HR</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Anne Ren</td>
+<td><a href="mailto:anne@ulabsystems.com">anne@ulabsystems.com</a></td>
+<td>Anne</td>
+<td>uLab Finance &amp; HR</td>
+<td>Senior Manager of Accounting</td>
+<td>—</td>
+<td>X00e6g000000ZmnDAAS, Dot_Basic_Permission, Dot_Compliance_Light, SKU_Requests_Access, Create_Update_Marketing_Rewards, Patient_Name_Mask, Custom_Box_Object_Access, Absorb_LMS_Standard_User_Baseline, Partnership_object_access, Read_access_on_New_Feature_Associations, Cancel_Bundles_on_Case</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Brett Murphy</td>
+<td><a href="mailto:brett.murphy@ulabsystems.com">brett.murphy@ulabsystems.com</a></td>
+<td>BMurph</td>
+<td>uLab Finance &amp; HR</td>
+<td>Senior Manager of Accounting</td>
+<td>—</td>
+<td>X00e6g000000ZmnDAAS, Dot_Basic_Permission, Dot_Compliance_Light, Edit_Reports_Dashboards, Patient_Name_Mask, Custom_Box_Object_Access, Cancel_Bundles_on_Case</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Finance Analytics</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Jairo Torres</td>
+<td><a href="mailto:jairo.torres@ulabsystems.com">jairo.torres@ulabsystems.com</a></td>
+<td>JairoT</td>
+<td>uLab Finance Analytics</td>
+<td>Accounting Consultants</td>
+<td>—</td>
+<td>X00e6g000000vXErAAM, Dot_Basic_Permission, Dot_Compliance_Light</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Finance Analytics East</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Patrick McCarthy</td>
+<td><a href="mailto:patrick.mccarthy@ulabsystems.com">patrick.mccarthy@ulabsystems.com</a></td>
+<td>Patrick</td>
+<td>uLab Finance Analytics East</td>
+<td>East Sales Manager &amp; Analytics Guy</td>
+<td>—</td>
+<td>X00eRh000004UnAjIAK</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab IT</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shawn Powers</td>
+<td><a href="mailto:shawn.powers@ulabsystems.com">shawn.powers@ulabsystems.com</a></td>
+<td>ShawnP</td>
+<td>uLab IT</td>
+<td>Senior Director - IT</td>
+<td>—</td>
+<td>X00e6g000000vWBQAA2, Dot_Basic_Permission, Dot_Compliance_Light, Dot_Compliance_Document_Contributor, Address_ID_Visibility</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Marketing</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Johanna Beckmen</td>
+<td><a href="mailto:johanna@ulabsystems.com">johanna@ulabsystems.com</a></td>
+<td>Johanna</td>
+<td>uLab Marketing</td>
+<td>Senior Director Marketing</td>
+<td>—</td>
+<td>X00e6g000000ypWQAAY, Pardot, Pardot_Integration_User, Dot_Basic_Permission, Dot_Compliance_Light, Dot_Compliance_Document_Contributor, Account_Contact_Management, Delete_Promo_Records, Create_Internal_Sales_Orders, Inside_Sales_Target, Access_to_Marketing_Team, Integration_Flag, Partnership_object_access, AccountEngagementUser, Edit_Classic_Templates, Create_Update_Program_Bundle_Associations, Absorb_LMS_Standard_User_Baseline, Cancel_Bundles_on_Case, Edit_access_on_New_Feature_Associations, Absorb_LMS_API_Baseline, Read_access_on_New_Feature_Associations, Absorb_LMS_Standard_User_Complete, Absorb_LMS_Sales_Ops_Complete, Support_Case_Access, SalesUserPsl, Create_MRA_Records</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Riley Burg</td>
+<td><a href="mailto:riley.burg@ulabsystems.com">riley.burg@ulabsystems.com</a></td>
+<td>rburg</td>
+<td>uLab Marketing</td>
+<td>Marketing Associate</td>
+<td>—</td>
+<td>X00e6g000000ypWQAAY, Pardot, Dot_Basic_Permission, Dot_Compliance_Light, Dot_Compliance_Document_Contributor, Account_Contact_Management, View_Marketing_Rewards_Associations, ActiveCampaign_Standard_User</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Quality &amp; Regulatory</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Aswinraj Srinivasan</td>
+<td><a href="mailto:aswinraj.srinivasan@ulabsystems.com">aswinraj.srinivasan@ulabsystems.com</a></td>
+<td>sriniva5</td>
+<td>uLab Quality &amp; Regulatory</td>
+<td>QA/RA</td>
+<td>—</td>
+<td>X00e6g000000aHxOAAU, Dot_Basic_Permission, Dot_Compliance_Light, DC-QA, DC-StdProfile, xact_Document_Revision_Protocol_Execution, DC-Supplier, Document_Center, DC-AuditCrt, DC-Classroom, DC-ProtoBuild, DC-BatchCrt, DC-BatchRO, DC-MaintCrt, DC-DocContrib, Xact_Dot_Compliance_Complaints, Access_to_Customer_Sales_Order, Edit_Reports_Dashboards, Edit_Reports_Dashboards_inc_Public, DC-TrainCoord, SFMapsPlatformIntegrationUser, Absorb_LMS_Standard_User_Baseline</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jerico Briones</td>
+<td><a href="mailto:jerico.briones@ulabsystems.com">jerico.briones@ulabsystems.com</a></td>
+<td>JericoB</td>
+<td>uLab Quality &amp; Regulatory</td>
+<td>QA/RA</td>
+<td>—</td>
+<td>X00e6g000000aHxOAAU, Dot_Basic_Permission, Dot_Compliance_Light, DC-QA, DC-StdProfile, xact_Document_Revision_Protocol_Execution, DC-Supplier, Document_Center, DC-AuditCrt, DC-Classroom, DC-ProtoBuild, DC-BatchCrt, DC-BatchRO, DC-MaintCrt, Absorb_LMS_Standard_User_Complete, DC-DocContrib, Xact_Dot_Compliance_Complaints, Case_to_Complaint, Access_to_Customer_Sales_Order, DC-TrainCoord, Edit_Reports_Dashboards, Edit_Reports_Dashboards_inc_Public, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lori Oliver</td>
+<td><a href="mailto:lori.oliver@ulabsystems.com">lori.oliver@ulabsystems.com</a></td>
+<td>Lorio</td>
+<td>uLab Quality &amp; Regulatory</td>
+<td>QA/RA</td>
+<td>—</td>
+<td>X00e6g000000aHxOAAU, Dot_Basic_Permission, Dot_Compliance_Light, DC-QA, DC-StdProfile, xact_Document_Revision_Protocol_Execution, DC-Supplier, Document_Center, DC-AuditCrt, DC-Classroom, DC-ProtoBuild, DC-BatchCrt, DC-BatchRO, DC-MaintCrt, DC-DocContrib, DC-TrainCoord, Edit_Reports_Dashboards, Edit_Reports_Dashboards_inc_Public</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Sales Manager</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Annie Thompson</td>
+<td><a href="mailto:annie.thompson@ulabsystems.com">annie.thompson@ulabsystems.com</a></td>
+<td>AnnieT</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager West</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Barbara Woodbury</td>
+<td><a href="mailto:barbara@ulabsystems.com">barbara@ulabsystems.com</a></td>
+<td>Barbara</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, Update_Agreement_Fields, Edit_Reports_Dashboards, Dot_Basic_Permission, Dot_Compliance_Light, Dot_Compliance_Document_Contributor, DS-User, Pardot, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations, Absorb_LMS_Standard_User_Complete, Inside_Sales_Target, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Darren Rowland</td>
+<td><a href="mailto:darren.rowland@angelaligner.com">darren.rowland@angelaligner.com</a></td>
+<td>Darren</td>
+<td>uLab Sales Manager</td>
+<td>Canada Sales Manager</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>David Ward</td>
+<td><a href="mailto:dave.ward@ulabsystems.com">dave.ward@ulabsystems.com</a></td>
+<td>DWard</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager East</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations, Absorb_LMS_Standard_User_Baseline, Absorb_LMS_Standard_User_Complete, DocuSign_Administrator</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Evan Grzelak</td>
+<td><a href="mailto:evan.grzelak@ulabsystems.com">evan.grzelak@ulabsystems.com</a></td>
+<td>Evan</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager East</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Glenda Denton</td>
+<td><a href="mailto:glenda@ulabsystems.com">glenda@ulabsystems.com</a></td>
+<td>Glenda</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager West</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>James Van Hoose</td>
+<td><a href="mailto:james.vanhoose@ulabsystems.com">james.vanhoose@ulabsystems.com</a></td>
+<td>JVan</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager East</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations, DS-Admin</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jeff Nolte</td>
+<td><a href="mailto:jeff.nolte@ulabsystems.com">jeff.nolte@ulabsystems.com</a></td>
+<td>JNolte</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager West</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Max Ward</td>
+<td><a href="mailto:max.ward@ulabsystems.com">max.ward@ulabsystems.com</a></td>
+<td>MWard</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager West</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Michelle Bourgeois-Hager</td>
+<td><a href="mailto:michelle@ulabsystems.com">michelle@ulabsystems.com</a></td>
+<td>Michelle</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager West</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Paul Morrison</td>
+<td><a href="mailto:paul@ulabsystems.com">paul@ulabsystems.com</a></td>
+<td>Paul</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager East</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Update_Agreement_Fields, Edit_Reports_Dashboards, Dot_Basic_Permission, Dot_Compliance_Light, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sean Bickford</td>
+<td><a href="mailto:sean.bickford@ulabsystems.com">sean.bickford@ulabsystems.com</a></td>
+<td>SeanB</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager East</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tommy MacDonald</td>
+<td><a href="mailto:tommy.macdonald@ulabsystems.com">tommy.macdonald@ulabsystems.com</a></td>
+<td>TMac</td>
+<td>uLab Sales Manager</td>
+<td>Regional Sales Manager East</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, DS-Admin, DocuSign_Sender, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations, Edit_Reports_Dashboards</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tyler Nazar</td>
+<td><a href="mailto:tyler.nazar@angelaligner.com">tyler.nazar@angelaligner.com</a></td>
+<td>Tyler</td>
+<td>uLab Sales Manager</td>
+<td>Canada Sales Manager</td>
+<td>—</td>
+<td>X00e6g000000ZdQDAA0, DS-User, Pardot, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Patient_Name_Mask, Read_access_on_New_Feature_Associations</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab Sales Manager, ANZ</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Jacqueline Doon</td>
+<td><a href="mailto:jacqueline.doon@ulabsystems.com">jacqueline.doon@ulabsystems.com</a></td>
+<td>JDoon</td>
+<td>uLab Sales Manager, ANZ</td>
+<td>ANZ VP of Sales and Managing Director</td>
+<td>—</td>
+<td>X00e6g000000vWfTAAU</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab SysAdmin</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Absorb LMS</td>
+<td><a href="mailto:ruben@ulabsystems.com">ruben@ulabsystems.com</a></td>
+<td>absorb</td>
+<td>uLab SysAdmin</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00e6g000000SX2AAAW</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Api User</td>
+<td><a href="mailto:rsmith@ulabsystems.com">rsmith@ulabsystems.com</a></td>
+<td>ApiUser</td>
+<td>uLab SysAdmin</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00e6g000000SX2AAAW, Block_InProgress_Update, uAssist_Staus_Api_User, COPA_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Kumar Albert</td>
+<td><a href="mailto:kumar.albert@ulabsystems.com">kumar.albert@ulabsystems.com</a></td>
+<td>Kumar.Al</td>
+<td>uLab SysAdmin</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00e6g000000SX2AAAW, Dot_Basic_Permission, Dot_Compliance_Light, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Okta Svc</td>
+<td><a href="mailto:okta.svc@ulabsystems.com">okta.svc@ulabsystems.com</a></td>
+<td>Okta</td>
+<td>uLab SysAdmin</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00e6g000000SX2AAAW</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Swoogo API</td>
+<td><a href="mailto:andrew.blair@ulabsystems.com">andrew.blair@ulabsystems.com</a></td>
+<td>swoogo</td>
+<td>uLab SysAdmin</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00e6g000000SX2AAAW</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tony Stark</td>
+<td><a href="mailto:okta-salesforce@ulabsystems.com">okta-salesforce@ulabsystems.com</a></td>
+<td>Jarvis</td>
+<td>uLab SysAdmin</td>
+<td>System Administrator</td>
+<td>—</td>
+<td>X00e6g000000SX2AAAW</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab uAssist Lead &amp; Sr. Trainer</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Elsie Tafur</td>
+<td><a href="mailto:elsie.uassist@ulabsystems.com">elsie.uassist@ulabsystems.com</a></td>
+<td>ETafu</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>uAssist Manager</td>
+<td>✅</td>
+<td>X00e6g000000vWjqAAE, uAssistant_Assignment, Encrypted_Field_Access, Access_to_uAssist, uAssist_Services, Access_to_Marketing_Team, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Irene Rojas</td>
+<td><a href="mailto:irene.rojas@ulabsystems.com">irene.rojas@ulabsystems.com</a></td>
+<td>IRojas</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>uAssist Manager</td>
+<td>—</td>
+<td>X00e6g000000vWjqAAE, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access, Access_to_uAssist, uAssist_Services, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lizani Velasquez</td>
+<td><a href="mailto:lizani.velasquez@ulabsystems.com">lizani.velasquez@ulabsystems.com</a></td>
+<td>LVela</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>uAssist Team Lead</td>
+<td>✅</td>
+<td>X00e6g000000vWjqAAE, uAssistant_Assignment, Encrypted_Field_Access, Access_to_uAssist, uAssist_Services, SFMapsPlatformIntegrationUser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Robin Craycraft</td>
+<td><a href="mailto:robin@ulabsystems.com">robin@ulabsystems.com</a></td>
+<td>Robin</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>Senior Clinical Trainer</td>
+<td>✅</td>
+<td>X00e6g000000vWjqAAE, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>uLab uAssist Team</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Angelo Contreras</td>
+<td><a href="mailto:angelo.contreras@ulabsystems.com">angelo.contreras@ulabsystems.com</a></td>
+<td>acont</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>—</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Arianna Bourne</td>
+<td><a href="mailto:arianna.bourne@ulabsystems.com">arianna.bourne@ulabsystems.com</a></td>
+<td>ABourne</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access, Support_Case_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Arianna Paz</td>
+<td><a href="mailto:arianna.paz@ulabsystems.com">arianna.paz@ulabsystems.com</a></td>
+<td>Arianna</td>
+<td>uLab uAssist Team/Clinical Review</td>
+<td>uAssist Treatment Planner</td>
+<td>✅</td>
+<td>X00e6g000000nGwQAAU</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Camila Vallejo</td>
+<td><a href="mailto:camila.vallejo@ulabsystems.com">camila.vallejo@ulabsystems.com</a></td>
+<td>CamilaV</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Carolina Nunez</td>
+<td><a href="mailto:carolina.nunez@ulabsystems.com">carolina.nunez@ulabsystems.com</a></td>
+<td>CNunez</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Daniela Chavez</td>
+<td><a href="mailto:daniela.chavez@ulabsystems.com">daniela.chavez@ulabsystems.com</a></td>
+<td>DChav</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Elisa Avellan</td>
+<td><a href="mailto:elisa.avellan@ulabsystems.com">elisa.avellan@ulabsystems.com</a></td>
+<td>Elisa</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Team Lead</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Fiorella Rojas</td>
+<td><a href="mailto:fiorella.rojas@ulabsystems.com">fiorella.rojas@ulabsystems.com</a></td>
+<td>FRojas</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jemmily Guevara</td>
+<td><a href="mailto:jemmily.guevara@ulabsystems.com">jemmily.guevara@ulabsystems.com</a></td>
+<td>JGuevara</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access, uAssist_Services</td>
+<td>PSG for Profile uLab uAssist Team</td>
+</tr>
+<tr>
+<td>Marion Gonzalez</td>
+<td><a href="mailto:marion.gonzalez@ulabsystems.com">marion.gonzalez@ulabsystems.com</a></td>
+<td>mgonz</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>—</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Paulette Tumbaco</td>
+<td><a href="mailto:paulette.tumbaco@ulabsystems.com">paulette.tumbaco@ulabsystems.com</a></td>
+<td>ptumb</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rafael Ramirez</td>
+<td><a href="mailto:rafael.ramirez@ulabsystems.com">rafael.ramirez@ulabsystems.com</a></td>
+<td>RaRa</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Renata Ardito</td>
+<td><a href="mailto:renata.ardito@ulabsystems.com">renata.ardito@ulabsystems.com</a></td>
+<td>RArdito</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Ronald Arguedas</td>
+<td><a href="mailto:ronald.arguedas@ulabsystems.com">ronald.arguedas@ulabsystems.com</a></td>
+<td>rargu</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>—</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Ronald Ortega</td>
+<td><a href="mailto:ronald.ortega@ulabsystems.com">ronald.ortega@ulabsystems.com</a></td>
+<td>ROrtega</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Steven Fernandez</td>
+<td><a href="mailto:steven.fernandez@ulabsystems.com">steven.fernandez@ulabsystems.com</a></td>
+<td>SFern</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Treatment Planner</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tania Roman</td>
+<td><a href="mailto:tania.roman@ulabsystems.com">tania.roman@ulabsystems.com</a></td>
+<td>TRoman</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Viviana Salas</td>
+<td><a href="mailto:viviana.salas@ulabsystems.com">viviana.salas@ulabsystems.com</a></td>
+<td>vsala</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td>✅</td>
+<td>X00e6g000000vW1zAAE, Dot_Basic_Permission, Dot_Compliance_Light, uAssistant_Assignment, Encrypted_Field_Access, Chat_Functionality_Access</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Automated Process</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Automated Process</td>
+<td>rsandoval@00d6g000003v4wgeaq</td>
+<td>autoproc</td>
+<td>Automated Process</td>
+<td>—</td>
+<td>—</td>
+<td><em>(none found)</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Data.com Clean</td>
+<td>automatedclean@...</td>
+<td>autocln</td>
+<td>Automated Process</td>
+<td>—</td>
+<td>—</td>
+<td><em>(none found)</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Platform Integration User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>platint</td>
+<td>Automated Process</td>
+<td>—</td>
+<td>—</td>
+<td>X00e6g000000gtj4AAA, Pardot_Connector_uLab_Requirements</td>
+<td>—</td>
+</tr>
+<tr>
+<td>System</td>
+<td>automatedcase@...</td>
+<td>autocase</td>
+<td>Automated Process</td>
+<td>—</td>
+<td>—</td>
+<td><em>(none found)</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Standard User</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Don Sharma</td>
+<td><a href="mailto:don.sharma@ulabsystems.com">don.sharma@ulabsystems.com</a></td>
+<td>dshar</td>
+<td>Standard User</td>
+<td>System Administrator</td>
+<td>—</td>
+<td><em>(none found)</em></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<hr>
+<blockquote>
+<p><strong>Full Ruben Smith / Alberto Cordero PS note:</strong> Both System Administrator power users carry 35+ permission sets each. This is expected for platform architects/admins and is listed in full in the user table above.</p>
+</blockquote>
+<hr>
+<h2>Profile → Default Permission Set Mapping</h2>
+<h3>Profile: System Administrator (8 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00ex00000018ozT (System Admin companion PS)</td>
+<td>Default</td>
+<td>All 8 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Optional</td>
+<td>~4 of 8 (Ruben, Alberto, Kaviya, Tam Vo)</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Optional</td>
+<td>~4 of 8</td>
+</tr>
+<tr>
+<td>DocuSign_User</td>
+<td>Optional</td>
+<td>~4 of 8</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab SysAdmin (6 active users: Api User, Kumar Albert, Tony Stark, Absorb LMS, Okta Svc, Swoogo API)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000SX2AAAW (uLab SysAdmin companion PS)</td>
+<td>Default</td>
+<td>All 6 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Optional</td>
+<td>2 of 6 (Kumar Albert)</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Sales Manager (14 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000ZdQDAA0 (Sales Manager companion PS)</td>
+<td>Default</td>
+<td>All 14 users</td>
+</tr>
+<tr>
+<td>Pardot</td>
+<td>Default</td>
+<td>13 of 14 users</td>
+</tr>
+<tr>
+<td>View_Marketing_Rewards_Associations</td>
+<td>Default</td>
+<td>All 14 users</td>
+</tr>
+<tr>
+<td>Update_Agreement_Fields</td>
+<td>Default</td>
+<td>All 14 users</td>
+</tr>
+<tr>
+<td>SFMaps</td>
+<td>Default</td>
+<td>All 14 users</td>
+</tr>
+<tr>
+<td>Patient_Name_Mask</td>
+<td>Default</td>
+<td>All 14 users</td>
+</tr>
+<tr>
+<td>Read_access_on_New_Feature_Associations</td>
+<td>Default</td>
+<td>All 14 users</td>
+</tr>
+<tr>
+<td>DocuSign_User</td>
+<td>Default</td>
+<td>All 14 users</td>
+</tr>
+<tr>
+<td>DocuSign_Administrator</td>
+<td>Optional</td>
+<td>3 of 14 (Tommy MacDonald, David Ward, James Van Hoose)</td>
+</tr>
+<tr>
+<td>DocuSign_Sender</td>
+<td>Optional</td>
+<td>2 of 14</td>
+</tr>
+<tr>
+<td>Edit_Reports_Dashboards</td>
+<td>Optional</td>
+<td>2 of 14 (Paul Morrison, Tommy MacDonald)</td>
+</tr>
+<tr>
+<td>Absorb_LMS_Standard_User_Complete</td>
+<td>Optional</td>
+<td>2 of 14</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Area Sales Directors (2 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000002brEDAAY (Area Sales Directors companion PS)</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>DocuSign_User</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Pardot</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Patient_Name_Mask</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Update_Agreement_Fields</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>View_Marketing_Rewards_Associations</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>SFMaps</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Read_access_on_New_Feature_Associations</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Clinical Training &amp; Development (5 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000ZgPEAA0 (Clinical Training companion PS)</td>
+<td>Default</td>
+<td>All 5 users</td>
+</tr>
+<tr>
+<td>Pardot</td>
+<td>Default</td>
+<td>4 of 5</td>
+</tr>
+<tr>
+<td>View_Marketing_Rewards_Associations</td>
+<td>Default</td>
+<td>4 of 5</td>
+</tr>
+<tr>
+<td>Partner_Affiliation_object_access</td>
+<td>Default</td>
+<td>3 of 5</td>
+</tr>
+<tr>
+<td>uAssistant_Assignment</td>
+<td>Optional</td>
+<td>2 of 5 (Janna Nelson, Jason Kirsch)</td>
+</tr>
+<tr>
+<td>Company_Training_Field_Access</td>
+<td>Optional</td>
+<td>2 of 5</td>
+</tr>
+<tr>
+<td>Pod_Access_to_Sales_Orders</td>
+<td>Optional</td>
+<td>2 of 5</td>
+</tr>
+<tr>
+<td>Area_Code_Queue</td>
+<td>Optional</td>
+<td>2 of 5</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Client Services (4 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000ZgOzAAK (Client Services companion PS)</td>
+<td>Default</td>
+<td>All 4 users</td>
+</tr>
+<tr>
+<td>View_Marketing_Rewards_Associations</td>
+<td>Default</td>
+<td>3 of 4</td>
+</tr>
+<tr>
+<td>Read_access_on_New_Feature_Associations</td>
+<td>Default</td>
+<td>3 of 4</td>
+</tr>
+<tr>
+<td>Aligner_OEM_Support_Case</td>
+<td>Optional</td>
+<td>2 of 4</td>
+</tr>
+</tbody></table>
+<h3>Profile: MFG DC Basic Profile (11 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000efgEAAQ (MFG DC Basic companion PS)</td>
+<td>Default</td>
+<td>All 11 users</td>
+</tr>
+<tr>
+<td>SFMapsPlatformIntegrationUser</td>
+<td>Default</td>
+<td>9 of 11</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Optional</td>
+<td>6 of 11</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Optional</td>
+<td>6 of 11</td>
+</tr>
+</tbody></table>
+<h3>Profile: MFG CRB Profile (10 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000002brWcAAI (MFG CRB companion PS)</td>
+<td>Default</td>
+<td>All 10 users</td>
+</tr>
+<tr>
+<td>CRB_Permission</td>
+<td>Default</td>
+<td>All 10 users</td>
+</tr>
+<tr>
+<td>uAssistant_Assignment</td>
+<td>Default</td>
+<td>7 of 10 (uAssist technicians only)</td>
+</tr>
+<tr>
+<td>Encrypted_Field_Access</td>
+<td>Default</td>
+<td>7 of 10</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>8 of 10</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>8 of 10</td>
+</tr>
+<tr>
+<td>X00e6g000002brVKAAY (uAssist CRB Team PS)</td>
+<td>Optional</td>
+<td>6 of 10 (uAssist technicians)</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab uAssist Team (19 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000vW1zAAE (uAssist Team companion PS)</td>
+<td>Default</td>
+<td>All 19 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>17 of 19</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>17 of 19</td>
+</tr>
+<tr>
+<td>uAssistant_Assignment</td>
+<td>Default</td>
+<td>17 of 19</td>
+</tr>
+<tr>
+<td>Encrypted_Field_Access</td>
+<td>Default</td>
+<td>17 of 19</td>
+</tr>
+<tr>
+<td>Chat_Functionality_Access</td>
+<td>Optional</td>
+<td>11 of 19</td>
+</tr>
+<tr>
+<td>uAssist_Services</td>
+<td>Optional</td>
+<td>2 of 19</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab uAssist Lead &amp; Sr. Trainer (4 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000vWjqAAE (uAssist Lead companion PS)</td>
+<td>Default</td>
+<td>All 4 users</td>
+</tr>
+<tr>
+<td>uAssistant_Assignment</td>
+<td>Default</td>
+<td>All 4 users</td>
+</tr>
+<tr>
+<td>Encrypted_Field_Access</td>
+<td>Default</td>
+<td>All 4 users</td>
+</tr>
+<tr>
+<td>Access_to_uAssist</td>
+<td>Default</td>
+<td>3 of 4</td>
+</tr>
+<tr>
+<td>uAssist_Services</td>
+<td>Default</td>
+<td>3 of 4</td>
+</tr>
+</tbody></table>
+<h3>Profile: uAssist CRB Team (8 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000002brVKAAY (uAssist CRB Team companion PS)</td>
+<td>Default</td>
+<td>All 8 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>All 8 users</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>All 8 users</td>
+</tr>
+<tr>
+<td>uAssistant_Assignment</td>
+<td>Default</td>
+<td>All 8 users</td>
+</tr>
+<tr>
+<td>Encrypted_Field_Access</td>
+<td>Default</td>
+<td>All 8 users</td>
+</tr>
+<tr>
+<td>CRB_Permission</td>
+<td>Default</td>
+<td>All 8 users</td>
+</tr>
+<tr>
+<td>PSG for Profile uLab uAssist Team</td>
+<td>Optional</td>
+<td>2 of 8 (Stephany Merizalde, Jemmily Guevara)</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab DC SW Engineering (3 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000002brWXAAY (DC SW Eng companion PS)</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Edit_Reports_Dashboards</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>uAssistant_Assignment</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Encrypted_Field_Access</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>SW_Team_CRB_Permission</td>
+<td>Optional</td>
+<td>1 of 3 (Andrew Liu)</td>
+</tr>
+<tr>
+<td>Access_to_uAssist_workflow_and_Metrics</td>
+<td>Optional</td>
+<td>1 of 3 (Andrew Liu)</td>
+</tr>
+</tbody></table>
+<h3>Profile: Dot Compliance Basic Profile (18 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000ytTvAAI (DC Basic companion PS)</td>
+<td>Default</td>
+<td>All 18 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Optional</td>
+<td>9 of 18</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Optional</td>
+<td>9 of 18</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Finance &amp; HR (2 active users: Anne Ren, Brett Murphy)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000ZmnDAAS (Finance &amp; HR companion PS)</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Quality &amp; Regulatory (3 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000aHxOAAU (QA/RA companion PS)</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>DC-QA, DC-StdProfile, DC-Supplier, DC-AuditCrt, DC-Classroom, DC-ProtoBuild, DC-BatchCrt, DC-BatchRO, DC-MaintCrt, DC-DocContrib</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>xact_Document_Revision_Protocol_Execution</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Document_Center</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Edit_Reports_Dashboards</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Edit_Reports_Dashboards_inc_Public</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>Training_Coordinator</td>
+<td>Default</td>
+<td>All 3 users</td>
+</tr>
+<tr>
+<td>PSG for Profile uLab Quality &amp; Regulatory</td>
+<td>Default</td>
+<td>0 of 3 (not seen in active users)</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Chief Financial Officer (2 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000002br4vAAA (CFO companion PS)</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Exec_Access</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>SKU_Requests_Access</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>View_Marketing_Rewards_Associations</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+</tbody></table>
+<h3>Profile: uLab Marketing (2 active users)</h3>
+<table>
+<thead>
+<tr>
+<th>Permission Set / Group</th>
+<th>Type</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X00e6g000000ypWQAAY (Marketing companion PS)</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Pardot</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Dot_Basic_Permission</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Dot_Compliance_Light</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Account_Contact_Management</td>
+<td>Default</td>
+<td>All 2 users</td>
+</tr>
+<tr>
+<td>Absorb_LMS_Standard_User_Complete</td>
+<td>Optional</td>
+<td>1 of 2 (Johanna)</td>
+</tr>
+<tr>
+<td>Inside_Sales_Target</td>
+<td>Optional</td>
+<td>1 of 2 (Johanna)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>uAssistant Field Analysis</h2>
+<h3>Active Users with uAssistant__c = true</h3>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Profile</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Elsie Tafur</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>uAssist Manager</td>
+</tr>
+<tr>
+<td>Robin Craycraft</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>Senior Clinical Trainer</td>
+</tr>
+<tr>
+<td>Lizani Velasquez</td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>uAssist Team Lead</td>
+</tr>
+<tr>
+<td>Joy Hayes</td>
+<td>uLab Clinical Training &amp; Development</td>
+<td>Marketing Manager</td>
+</tr>
+<tr>
+<td>Elisa Avellan</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Team Lead</td>
+</tr>
+<tr>
+<td>Arianna Paz</td>
+<td>uLab uAssist Team/Clinical Review</td>
+<td>uAssist Treatment Planner</td>
+</tr>
+<tr>
+<td>Arianna Bourne</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Camila Vallejo</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Carolina Nunez</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Daniela Chavez</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Fiorella Rojas</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Jemmily Guevara</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Paulette Tumbaco</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Rafael Ramirez</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Renata Ardito</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Ronald Ortega</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Steven Fernandez</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Treatment Planner</td>
+</tr>
+<tr>
+<td>Tania Roman</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Viviana Salas</td>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Anibal Arteaga</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Cristhian Andrade</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Treatment Planner</td>
+</tr>
+<tr>
+<td>David Garcia</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Giovanni Freire</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Karla Bodero</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Maria Aguilar</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Melany Sanchez</td>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+</tr>
+<tr>
+<td>Stephany Merizalde</td>
+<td>uAssist CRB Team</td>
+<td>uAssist Technician</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Total active users with uAssistant__c = true: 27</strong></p>
+</blockquote>
+<h3>Profiles with uAssistant = true Users</h3>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th># Active with uAssistant = true</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uLab uAssist Team</td>
+<td>15</td>
+</tr>
+<tr>
+<td>uAssist CRB Team</td>
+<td>4</td>
+</tr>
+<tr>
+<td>MFG CRB Profile</td>
+<td>4</td>
+</tr>
+<tr>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>3</td>
+</tr>
+<tr>
+<td>uLab Clinical Training &amp; Development</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h3>Roles Correlating with uAssistant = true</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uAssist Technician</td>
+<td>17</td>
+</tr>
+<tr>
+<td>uAssist Treatment Planner</td>
+<td>3</td>
+</tr>
+<tr>
+<td>uAssist Team Lead</td>
+<td>2</td>
+</tr>
+<tr>
+<td>uAssist Manager</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Senior Clinical Trainer</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Marketing Manager (Joy Hayes — anomaly)</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h3>Profile + Role Combinations Where uAssistant Is Always true</h3>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Role</th>
+<th>uAssistant always = true?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uLab uAssist Team</td>
+<td>uAssist Technician</td>
+<td><strong>YES</strong> (all 10 active technicians in this profile = true)</td>
+</tr>
+<tr>
+<td>uAssist CRB Team</td>
+<td>uAssist Technician</td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td>MFG CRB Profile</td>
+<td>uAssist Technician</td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>uAssist Manager</td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>uAssist Team Lead</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+<td>Senior Clinical Trainer</td>
+<td>YES (Robin Craycraft)</td>
+</tr>
+<tr>
+<td>uLab Clinical Training &amp; Development</td>
+<td>Marketing Manager</td>
+<td><strong>Anomaly</strong> — Joy Hayes has uAssistant=true but role=Marketing Manager. This is the ONLY non-uAssist role with uAssistant=true among active users.</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Finding:</strong> <code>uAssistant__c = true</code> is a near-perfect predictor of profiles <code>uLab uAssist Team</code>, <code>uAssist CRB Team</code>, <code>MFG CRB Profile</code> (CRB technician slots), and <code>uLab uAssist Lead &amp; Sr. Trainer</code>. The only exception is Joy Hayes (uLab Clinical Training &amp; Development, Marketing Manager role) — flagged as anomaly.</p>
+</blockquote>
+<hr>
+<h2>Anomalies (Active Users Only)</h2>
+<h3>6.1 — Active Users with No Role Assigned</h3>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Email</th>
+<th>Profile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Platform Integration User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>Automated Process</td>
+</tr>
+<tr>
+<td>Automated Process</td>
+<td>rsandoval@...</td>
+<td>Automated Process</td>
+</tr>
+<tr>
+<td>System</td>
+<td>automatedcase@...</td>
+<td>Automated Process</td>
+</tr>
+<tr>
+<td>Data.com Clean</td>
+<td>automatedclean@...</td>
+<td>Automated Process</td>
+</tr>
+<tr>
+<td>Api User</td>
+<td><a href="mailto:rsmith@ulabsystems.com">rsmith@ulabsystems.com</a></td>
+<td>uLab SysAdmin</td>
+</tr>
+<tr>
+<td>Tony Stark</td>
+<td><a href="mailto:okta-salesforce@ulabsystems.com">okta-salesforce@ulabsystems.com</a></td>
+<td>uLab SysAdmin</td>
+</tr>
+<tr>
+<td>Absorb LMS</td>
+<td><a href="mailto:ruben@ulabsystems.com">ruben@ulabsystems.com</a></td>
+<td>uLab SysAdmin</td>
+</tr>
+<tr>
+<td>Okta Svc</td>
+<td><a href="mailto:okta.svc@ulabsystems.com">okta.svc@ulabsystems.com</a></td>
+<td>uLab SysAdmin</td>
+</tr>
+<tr>
+<td>Swoogo API</td>
+<td><a href="mailto:andrew.blair@ulabsystems.com">andrew.blair@ulabsystems.com</a></td>
+<td>uLab SysAdmin</td>
+</tr>
+<tr>
+<td>Kumar Albert</td>
+<td><a href="mailto:kumar.albert@ulabsystems.com">kumar.albert@ulabsystems.com</a></td>
+<td>uLab SysAdmin</td>
+</tr>
+<tr>
+<td>dot admin</td>
+<td><a href="mailto:dqs@dotbcs.com">dqs@dotbcs.com</a></td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>Kaviya Natarajan</td>
+<td><a href="mailto:kaviyan@unitedtechno.com">kaviyan@unitedtechno.com</a></td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>Kasirajan Alayappan</td>
+<td><a href="mailto:kasirajan.alayappan@ulabsystems.com">kasirajan.alayappan@ulabsystems.com</a></td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>Meshak Michel</td>
+<td><a href="mailto:meshakm@unitedtechno.com">meshakm@unitedtechno.com</a></td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>Sandip Patel</td>
+<td><a href="mailto:sandip.patel@ulabsystems.com">sandip.patel@ulabsystems.com</a></td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>Laya Nallavelli</td>
+<td><a href="mailto:laya.nallavelli@ulabsystems.com">laya.nallavelli@ulabsystems.com</a></td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>Integration User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>Analytics Cloud Integration</td>
+</tr>
+<tr>
+<td>Security User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>Analytics Cloud Security</td>
+</tr>
+<tr>
+<td>Insights Integration</td>
+<td>insightsintegration@...</td>
+<td>Sales Insights Integration</td>
+</tr>
+<tr>
+<td>SmileDesignUniversity Site Guest User</td>
+<td>smiledesign@...</td>
+<td>SmileDesignUniversity Profile</td>
+</tr>
+<tr>
+<td>Karthikeyan Gandhi</td>
+<td><a href="mailto:karthikeyan.gandhi@ulabsystems.com">karthikeyan.gandhi@ulabsystems.com</a></td>
+<td>IdeasTeam</td>
+</tr>
+<tr>
+<td>Monish Bakthavachalam</td>
+<td><a href="mailto:monish.bakthavachalam@ulabsystems.com">monish.bakthavachalam@ulabsystems.com</a></td>
+<td>IdeasTeam</td>
+</tr>
+<tr>
+<td>Irene Rojas</td>
+<td><a href="mailto:irene.rojas@ulabsystems.com">irene.rojas@ulabsystems.com</a></td>
+<td>uLab uAssist Lead &amp; Sr. Trainer</td>
+</tr>
+<tr>
+<td>Don Sharma</td>
+<td><a href="mailto:don.sharma@ulabsystems.com">don.sharma@ulabsystems.com</a></td>
+<td>Standard User</td>
+</tr>
+<tr>
+<td>Steven Fernandez</td>
+<td><a href="mailto:steven.fernandez@ulabsystems.com">steven.fernandez@ulabsystems.com</a></td>
+<td>uLab uAssist Team</td>
+</tr>
+<tr>
+<td>Rafael Ramirez</td>
+<td><a href="mailto:rafael.ramirez@ulabsystems.com">rafael.ramirez@ulabsystems.com</a></td>
+<td>uLab uAssist Team</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>🔴 <strong>Notable:</strong> Irene Rojas (uLab uAssist Lead &amp; Sr. Trainer) has no role. This seems like an oversight since she is an active uAssist consultant — should be assigned the uAssist Manager role.</p>
+</blockquote>
+<h3>6.2 — Active Users with No Permission Sets Assigned</h3>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Profile</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>System (automatedcase)</td>
+<td>Automated Process</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Automated Process (rsandoval)</td>
+<td>Automated Process</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Don Sharma</td>
+<td>Standard User</td>
+<td>System Administrator</td>
+</tr>
+<tr>
+<td>SmileDesignUniversity Site Guest User</td>
+<td>SmileDesignUniversity Profile</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><em>(Note: Guest Users and some Automated Process accounts legitimately have no PS assignments.)</em></p>
+</blockquote>
+<h3>6.3 — Active Users with PS Count Significantly Above Profile Average</h3>
+<p><strong>Profile average PS counts (active users only):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Avg PS Count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uLab Sales Manager</td>
+<td>~8</td>
+</tr>
+<tr>
+<td>MFG DC Basic Profile</td>
+<td>~3</td>
+</tr>
+<tr>
+<td>uLab uAssist Team</td>
+<td>~5</td>
+</tr>
+<tr>
+<td>System Administrator</td>
+<td>~4 (excluding Ruben/Alberto)</td>
+</tr>
+</tbody></table>
+<p><strong>Outliers:</strong></p>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Profile</th>
+<th>PS Count</th>
+<th>Profile Avg</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ruben Smith</td>
+<td>System Administrator</td>
+<td>~35+</td>
+<td>~4</td>
+<td><strong>Extreme outlier</strong> — Director of Technology &amp; Services with every administrative PS</td>
+</tr>
+<tr>
+<td>Alberto Cordero</td>
+<td>System Administrator</td>
+<td>~35+</td>
+<td>~4</td>
+<td><strong>Extreme outlier</strong> — Platform Solution Architect</td>
+</tr>
+<tr>
+<td>Lori Oliver</td>
+<td>uLab Quality &amp; Regulatory</td>
+<td>~20</td>
+<td>~12</td>
+<td>Above average for QA profile</td>
+</tr>
+<tr>
+<td>Janna Nelson</td>
+<td>uLab Clinical Training &amp; Dev</td>
+<td>~12</td>
+<td>~6</td>
+<td>High for Clinical profile</td>
+</tr>
+<tr>
+<td>Jason Kirsch</td>
+<td>uLab Clinical Training &amp; Dev</td>
+<td>~11</td>
+<td>~6</td>
+<td>High for Clinical profile</td>
+</tr>
+<tr>
+<td>Johanna Beckmen</td>
+<td>uLab Marketing</td>
+<td>~22</td>
+<td>~8</td>
+<td>Very high — VP of Marketing</td>
+</tr>
+<tr>
+<td>Michael Hawkey</td>
+<td>uLab Client Services</td>
+<td>~10</td>
+<td>~5</td>
+<td>Above average for CS</td>
+</tr>
+</tbody></table>
+<h3>6.4 — Username Naming Convention Violations</h3>
+<p>Convention expected: <code>firstname.lastname@ulabsystems.com</code></p>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Username</th>
+<th>Violation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Platform Integration User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>System account — acceptable</td>
+</tr>
+<tr>
+<td>Automated Process</td>
+<td>rsandoval@00d6g000003v4wgeaq</td>
+<td>Non-standard — system</td>
+</tr>
+<tr>
+<td>System</td>
+<td><a href="mailto:automatedcase@00d6g000003v4wgeaq.ext">automatedcase@00d6g000003v4wgeaq.ext</a></td>
+<td>Non-standard — system</td>
+</tr>
+<tr>
+<td>Integration User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>System — acceptable</td>
+</tr>
+<tr>
+<td>Security User</td>
+<td><a href="mailto:noreply@salesforce.com">noreply@salesforce.com</a></td>
+<td>System — acceptable</td>
+</tr>
+<tr>
+<td>Api User</td>
+<td><a href="mailto:rsmith@ulabsystems.com">rsmith@ulabsystems.com</a></td>
+<td>No first.last format; alias is &quot;ApiUser&quot;</td>
+</tr>
+<tr>
+<td>Tony Stark</td>
+<td><a href="mailto:okta-salesforce@ulabsystems.com">okta-salesforce@ulabsystems.com</a></td>
+<td>No first.last format</td>
+</tr>
+<tr>
+<td>Sandip Patel</td>
+<td><a href="mailto:sandip.patel@ulabsystems.com">sandip.patel@ulabsystems.com</a></td>
+<td>✅ Correct</td>
+</tr>
+<tr>
+<td>Kaviya Natarajan</td>
+<td><a href="mailto:kaviyan@unitedtechno.com">kaviyan@unitedtechno.com</a></td>
+<td>Missing last name, external domain</td>
+</tr>
+<tr>
+<td>Kasirajan Alayappan</td>
+<td><a href="mailto:kasirajan.alayappan@ulabsystems.com">kasirajan.alayappan@ulabsystems.com</a></td>
+<td>✅ Correct</td>
+</tr>
+<tr>
+<td>Meshak Michel</td>
+<td><a href="mailto:meshakm@unitedtechno.com">meshakm@unitedtechno.com</a></td>
+<td>Truncated first name, external domain</td>
+</tr>
+<tr>
+<td>dot admin</td>
+<td><a href="mailto:dqs@dotbcs.com">dqs@dotbcs.com</a></td>
+<td>External vendor, non-standard</td>
+</tr>
+<tr>
+<td>Absorb LMS</td>
+<td><a href="mailto:ruben@ulabsystems.com">ruben@ulabsystems.com</a></td>
+<td><strong>⚠️ CONFLICT</strong> — Same email as Ruben Smith</td>
+</tr>
+<tr>
+<td>Swoogo API</td>
+<td><a href="mailto:andrew.blair@ulabsystems.com">andrew.blair@ulabsystems.com</a></td>
+<td><strong>⚠️ CONFLICT</strong> — Same email as Andrew Blair (inactive)</td>
+</tr>
+</tbody></table>
+<h3>6.5 — Suspicious / Placeholder Users That Are Active</h3>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Email</th>
+<th>Alias</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tony Stark</td>
+<td><a href="mailto:okta-salesforce@ulabsystems.com">okta-salesforce@ulabsystems.com</a></td>
+<td>Jarvis</td>
+<td>Fictional name — Okta integration service account</td>
+</tr>
+<tr>
+<td>Api User</td>
+<td><a href="mailto:rsmith@ulabsystems.com">rsmith@ulabsystems.com</a></td>
+<td>ApiUser</td>
+<td>Generic service account name</td>
+</tr>
+<tr>
+<td>Absorb LMS</td>
+<td><a href="mailto:ruben@ulabsystems.com">ruben@ulabsystems.com</a></td>
+<td>absorb</td>
+<td><strong>Uses same email as Ruben Smith (Director of Technology)</strong> — potential SSO conflict</td>
+</tr>
+<tr>
+<td>Swoogo API</td>
+<td><a href="mailto:andrew.blair@ulabsystems.com">andrew.blair@ulabsystems.com</a></td>
+<td>swoogo</td>
+<td><strong>Uses same email as Andrew Blair (inactive SysAdmin)</strong></td>
+</tr>
+<tr>
+<td>dot admin</td>
+<td><a href="mailto:dqs@dotbcs.com">dqs@dotbcs.com</a></td>
+<td>dadmi</td>
+<td>External Dot Compliance vendor account — active</td>
+</tr>
+<tr>
+<td>System</td>
+<td>automatedcase@...</td>
+<td>autocase</td>
+<td>Auto-generated — acceptable</td>
+</tr>
+<tr>
+<td>Kumar Albert</td>
+<td><a href="mailto:kumar.albert@ulabsystems.com">kumar.albert@ulabsystems.com</a></td>
+<td>Kumar.Al</td>
+<td>Empty title, no department — real person or placeholder?</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>🔴 Critical:</strong> <code>Absorb LMS</code> and <code>Ruben Smith</code> share the same email <code>ruben@ulabsystems.com</code>. This can cause authentication conflicts in SSO-enabled orgs.</p>
+</blockquote>
+<hr>
+<h2>Role Hierarchy (Roles with Active Users)</h2>
+<p>Using the <code>ParentRoleId</code> chain from <code>UserRole.csv</code>, the following tree shows the hierarchy for roles with at least one active user. Only populated branches are shown.</p>
+<pre><code>System Administrator (00E6g000000p4ExEAI)  ← root
+├── President (00E6g000000lKL0EAM)  [Charlie Wen, Gary Les]
+│   ├── Sr. Director of Product Development (00E6g000000lbl0EAA)
+│   │   └── Software Engineer (00E6g000000lblUEAQ)  [Junru Zhao, Ray Ma, Jing Yang, Alex Riley, Andrew Liu, Frank Wu, Wei Hongyan]
+│   ├── Sr. Director of SW Engineering (00E6g000000lbkvEAA)
+│   ├── Director of SW Engineering China (00E6g000000lbl5EAA)  [Andrew Liu]
+│   ├── Sr Director, Regulatory Affairs and Quality Assurance (00E6g000000lzSYEAY)  [Mia Li]
+│   ├── Chief Information Officer (00E6g000000EN0cEAG)
+│   │   ├── Senior Director - IT (00E6g000000ljLbEAI)  [Shawn Powers]
+│   │   ├── Director of IT (00E6g000000lzSTEAY)  [Stephane Soucy]
+│   │   └── IT Consultant (00E6g000000ljMeEAI)  [Karthikeyan Gandhi, Monish Bakthavachalam]
+│   └── Associate Director of User Experience and Interfaces
+│       └── UI Designer  [Simone Park]
+├── Chief Executive Officer (00E6g000000lbkqEAA)  [Gary Les]
+│   ├── Chief Financial Officer (00E6g000000p4lwEAA)  [Hal Beckham, Michael Winburn]
+│   │   ├── Accounting Consultants (00E6g000000lKL5EAM)  [Jairo Torres]
+│   │   ├── Senior Manager of Accounting  [Anne Ren, Brett Murphy]
+│   │   └── Human Resource &amp; Office Manager (00E6g000000p4m1EAA)  [Mandy Levi]
+│   ├── Chief Commercial Officer (00E6g000000pDlWEAU)
+│   │   ├── Clinical Training Manager (00E6g000000p4G5EAI)
+│   │   │   ├── Marketing Manager (00E6g000000p4GyEAI)  [Joy Hayes]
+│   │   │   ├── Senior Clinical Trainer (00E6g000000lzHaEAI)  [Robin Craycraft]
+│   │   │   ├── Integration Specialist (00E6g000000QOqrEAG)  [Jason Kirsch, Janna Nelson, Jennifer Bigelow, Kathya Alferez]
+│   │   │   └── uAssist Manager (00E6g000000lzSiEAI)  [Elsie Tafur, Irene Rojas]
+│   │   │       ├── uAssist Team Lead (00E6g000000lzSdEAI)  [Lizani Velasquez, Elisa Avellan]
+│   │   │       │   └── uAssist Tech Lead (00E6g000000lzSnEAI)
+│   │   │       │       └── uAssist Technician (00E6g000000lzSsEAI)
+│   │   │       │           [Melany Sanchez, Maria Aguilar, Karla Bodero, Giovanni Freire,
+│   │   │       │            Anibal Arteaga, Stephany Merizalde, David Garcia, Angelo Contreras,
+│   │   │       │            Tania Roman, Viviana Salas, Rafael Ramirez, Marion Gonzalez,
+│   │   │       │            Fiorella Rojas, Renata Ardito, Carolina Nunez, Camila Vallejo, Ronald Ortega]
+│   │   │       └── uAssist Treatment Planner (00E6g000000lj1gEAA)
+│   │   │           [Steven Fernandez, Arianna Paz, Cristhian Andrade]
+│   │   ├── Sr Vice President - Sales (00E6g000000lbk7EAA)
+│   │   │   ├── Sales Director - West (00E6g000000p4F2EAI)  [Rick Geracitano]
+│   │   │   │   └── Regional Sales Manager West  [Annie Thompson, Jeff Nolte, Glenda Denton,
+│   │   │   │                                      Michelle Bourgeois-Hager, Max Ward, Darren Rowland]
+│   │   │   ├── Sales Director - East (00E6g000000ELaEEAW)  [Joel Siegel]
+│   │   │   │   └── Regional Sales Manager East  [Paul Morrison, David Ward, Evan Grzelak,
+│   │   │   │                                      Sean Bickford, James Van Hoose, Tyler Nazar, Tommy MacDonald]
+│   │   │   └── Sales Director - Central
+│   │   └── Senior Director Marketing (00E6g000000lbmSEAQ)  [Johanna Beckmen]
+│   │       └── Marketing Associate (00E6g000000lbmcEAA)  [Riley Burg]
+│   └── Executive VP Manufacturing (00E6g000000lbkMEAQ)
+│       ├── Director Manufacturing (00E6g000000twXUEAY)
+│       │   └── Manager of Manufacturing Operations (00E6g000000lblZEAQ)  [Douglas Kelly Shepherd]
+│       │       ├── Associate Digital Dental Technician  [Amber Fondren, Colby Copeland, Parviz Casino]
+│       │       ├── Manufacturing Support Specialist II  [Brandon Church, Van Cochran, Stephen Rutledge,
+│       │       │                                         Soraya Tedford, Dawn Weakland, Chandra Freeman,
+│       │       │                                         John Cortes Perez, Sylvia Powell, Jeff Britton, Jonathan Wilkes]
+│       │       ├── Manufacturing Support Specialist  [John Namoc, Eligah Sledge, Brandon Irby, Romulus Flores]
+│       │       ├── Manufacturing Technician I  [Carlo Benito]
+│       │       └── Manufacturing Technician II  [Edwin Ermitano, Rodelio Matutino, Tai Nguyen]
+│       └── Principal Advisor Manufacturing and Quality (00E6g000000lbm3EAA)  [Dan Stearnes]
+├── Head of Quality and Regulatory (00E6g000000lbkgEAA)
+│   ├── Sr. Director of Quality (00E6g000000lbkbEAA)
+│   │   └── Quality Control Inspector  [Dawn Weakland]
+│   └── QA/RA (00E6g000000pA2hEAE)  [Lori Oliver, Jerico Briones, Aswinraj Srinivasan]
+├── East Sales Manager &amp; Analytics Guy (00E6g000000lhddEAA)  [Patrick McCarthy]
+├── AA CS (00ERh0000040m3xMAA)  [Joanne Padula]
+│   └── Canada Sales Manager  [Darren Rowland, Tyler Nazar]
+├── Controller, ANZ (00E6g000000lzGwEAI)  [Jeanne Wu]
+│   └── ANZ VP of Sales and Managing Director (00E6g000000lzGrEAI)  [Jacqueline Doon]
+│       └── Development Specialist, ANZ  [Steve Sutherland]
+└── Mechanical Engineer roles
+    ├── Jonathan Rodgers — Mechanical Engineer
+    └── William Guerin — Mechanical Engineer
+</code></pre>
+<hr>
+<h2>Summary Statistics</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Total active users</strong></td>
+<td>128</td>
+</tr>
+<tr>
+<td><strong>Active humans (real employees/contractors)</strong></td>
+<td>~105</td>
+</tr>
+<tr>
+<td><strong>Active service/system/integration accounts</strong></td>
+<td>~23</td>
+</tr>
+<tr>
+<td><strong>Active users with uAssistant__c = true</strong></td>
+<td>27</td>
+</tr>
+<tr>
+<td><strong>Profiles with active users</strong></td>
+<td>24</td>
+</tr>
+<tr>
+<td><strong>Roles assigned to active users</strong></td>
+<td>47 distinct roles</td>
+</tr>
+<tr>
+<td><strong>Active users with no role</strong></td>
+<td>26 (mostly system accounts)</td>
+</tr>
+<tr>
+<td><strong>Active users with suspicious/test names</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Email conflicts (shared email, different users)</strong></td>
+<td>2 pairs</td>
+</tr>
+<tr>
+<td><strong>PSG assignments on active users</strong></td>
+<td>3 (PSG for Profile uLab uAssist Team × 2; Dot C Basic-Light × 1)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Key Findings</h2>
+<ol>
+<li><p><strong>uAssistant correlation is extremely strong</strong>: Profiles <code>uLab uAssist Team</code>, <code>uAssist CRB Team</code>, <code>MFG CRB Profile</code> (technician roles), and <code>uLab uAssist Lead &amp; Sr. Trainer</code> = uAssistant always true. Joy Hayes is the ONLY exception (Clinical Training profile with Marketing Manager role).</p>
+</li>
+<li><p><strong>Duplicate email conflict</strong>: <code>Absorb LMS</code> and <code>Ruben Smith</code> both use <code>ruben@ulabsystems.com</code>. In an SSO/Okta environment this is a critical risk.</p>
+</li>
+<li><p><strong>Permission Set Groups are barely used</strong>: Only 3 PSG assignments exist for active users (2× PSG for Profile uLab uAssist Team on Stephany Merizalde and Jemmily Guevara, 1× Dot C Basic-Light on Jeff Britton). PSGs are defined but not widely deployed.</p>
+</li>
+<li><p><strong>Profile-companion Permission Sets</strong>: Salesforce auto-generates a PS for every profile (the <code>X00...</code> pattern). Almost every active user has exactly one of these profile-companion PSes as their baseline.</p>
+</li>
+<li><p><strong>Power users</strong>: Ruben Smith and Alberto Cordero (both System Administrator profile) have 30+ PS assignments each — the highest in the org. This is expected for platform architects/admins.</p>
+</li>
+<li><p><strong>uAssist CRB Team profile</strong> is the cleanest and most consistent profile: every active user has an identical base PS stack (companion PS + DC-Basic + DC-Light + uAssistant_Assignment + Encrypted_Field_Access + CRB_Permission).</p>
+</li>
+<li><p><strong>MFG CRB Profile dual-use</strong>: This profile is used for both manufacturing (Colby Copeland, Parviz Casino) AND uAssist technicians (Karla Bodero, etc.). The uAssist users have the extra <code>X00e6g000002brVKAAY</code> (uAssist CRB Team companion PS) stacked on top, which is the differentiator.</p>
+</li>
+</ol>
+
+        </main>
+    </div>
+
+    <!-- TOC Generator Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const toc = document.getElementById("toc-menu");
+            const headers = document.querySelectorAll(".content-body h2, .content-body h3");
+            const ul = document.createElement("ul");
+            
+            headers.forEach(header => {
+                // Ensure header has an ID
+                if (!header.id) {
+                    header.id = header.innerText.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+                }
+                
+                const li = document.createElement("li");
+                const a = document.createElement("a");
+                a.href = "#" + header.id;
+                a.textContent = header.innerText;
+                
+                // Indent H3s
+                if (header.tagName.toLowerCase() === "h3") {
+                    a.classList.add("toc-h3");
+                }
+                
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            
+            toc.appendChild(ul);
+        });
+    </script>
+</body>
+</html>
