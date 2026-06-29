@@ -380,8 +380,8 @@
 | **uLab ANZ Finance & HR** | | | | | | | |
 | Jeanne Wu | junj.wu@ulabsystems.com | JWu | uLab ANZ Finance & HR | Controller, ANZ | — | X00e6g000000vWfOAAU, Dot_Basic_Permission, Dot_Compliance_Light | — |
 | **uLab Area Sales Directors** | | | | | | | |
-| Joel Siegel | joel@ulabsystems.com | Joel | uLab Area Sales Directors | Sales Director - East | — | X00e6g000002brEDAAY, DS-User, Pardot, Patient_Name_Mask, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Read_access_on_New_Feature_Associations | — |
-| Rick Geracitano | rick@ulabsystems.com | Rick | uLab Area Sales Directors | Sales Director - West | — | X00e6g000002brEDAAY, DS-User, Pardot, Patient_Name_Mask, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Read_access_on_New_Feature_Associations | — |
+| Joel Siegel | joel@ulabsystems.com | Joel | uLab Area Sales Directors | Sales Director | — | X00e6g000002brEDAAY, DS-User, Pardot, Patient_Name_Mask, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Read_access_on_New_Feature_Associations | — |
+| Rick Geracitano | rick@ulabsystems.com | Rick | uLab Area Sales Directors | Sales Director | — | X00e6g000002brEDAAY, DS-User, Pardot, Patient_Name_Mask, Update_Agreement_Fields, View_Marketing_Rewards_Associations, SFMaps, Read_access_on_New_Feature_Associations | — |
 | **uLab Chief Financial Officer** | | | | | | | |
 | Hal Beckham | hal.beckham@ulabsystems.com | Hal | uLab Chief Financial officer | Chief Financial Officer | — | X00e6g000002br4vAAA, Exec_Access, SKU_Requests_Access, View_Marketing_Rewards_Associations, DC-BasicPerm, DC-Light, SFMapsPlatformIntegrationUser | — |
 | Michael Winburn | michael.winburn@ulabsystems.com | MicWin | uLab Chief Financial officer | Chief Financial Officer | — | X00e6g000002br4vAAA, Exec_Access, SKU_Requests_Access, View_Marketing_Rewards_Associations, DC-BasicPerm, DC-Light, Dot_Compliance_Document_Contributor, SFMapsPlatformIntegrationUser | — |
@@ -891,13 +891,14 @@ System Administrator (00E6g000000p4ExEAI)  ← root
 │   │   │       └── uAssist Treatment Planner (00E6g000000lj1gEAA)
 │   │   │           [Steven Fernandez, Arianna Paz, Cristhian Andrade]
 │   │   ├── Sr Vice President - Sales (00E6g000000lbk7EAA)
-│   │   │   ├── Sales Director - West (00E6g000000p4F2EAI)  [Rick Geracitano]
-│   │   │   │   └── Regional Sales Manager West  [Annie Thompson, Jeff Nolte, Glenda Denton,
-│   │   │   │                                      Michelle Bourgeois-Hager, Max Ward, Darren Rowland]
-│   │   │   ├── Sales Director - East (00E6g000000ELaEEAW)  [Joel Siegel]
-│   │   │   │   └── Regional Sales Manager East  [Paul Morrison, David Ward, Evan Grzelak,
-│   │   │   │                                      Sean Bickford, James Van Hoose, Tyler Nazar, Tommy MacDonald]
-│   │   │   └── Sales Director - Central
+│   │   │   └── Sales Director (00E6g000000EMD2EAO)  [Rick Geracitano, Joel Siegel]
+│   │   │       ├── Sales Director - West (00E6g000000p4F2EAI)
+│   │   │       │   └── Regional Sales Manager West  [Annie Thompson, Jeff Nolte, Glenda Denton,
+│   │   │       │                                      Michelle Bourgeois-Hager, Max Ward, Darren Rowland]
+│   │   │       ├── Sales Director - East (00E6g000000ELaEEAW)
+│   │   │       │   └── Regional Sales Manager East  [Paul Morrison, David Ward, Evan Grzelak,
+│   │   │       │                                      Sean Bickford, James Van Hoose, Tyler Nazar, Tommy MacDonald]
+│   │   │       └── Sales Director - Central
 │   │   └── Senior Director Marketing (00E6g000000lbmSEAQ)  [Johanna Beckmen]
 │   │       └── Marketing Associate (00E6g000000lbmcEAA)  [Riley Burg]
 │   └── Executive VP Manufacturing (00E6g000000lbkMEAQ)
